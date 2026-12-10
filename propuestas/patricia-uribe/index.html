@@ -264,10 +264,29 @@
     .split, .split--even { grid-template-columns: 1fr; }
     .reps, .pay { grid-template-columns: 1fr; }
   }
-  /* teléfono: cada slide crece con su contenido y se desplaza libre */
+  /* teléfono: slide en slide; la que no entra crece y se desplaza por dentro */
   @media (max-width: 700px), (max-height: 480px) {
-    .deck { scroll-snap-type: none; }
-    .slide { height: auto; min-height: 100dvh; overflow: visible; scroll-snap-align: none; padding: 56px 24px; }
+    .slide { height: auto; min-height: 100dvh; overflow: visible; scroll-snap-stop: always; padding: 24px; gap: 14px; }
+    #s-chat figcaption { display: none; }
+    .replay { display: none; }
+    .qs { gap: 4px; }
+    .qs li { padding: 2px 10px; font-size: 17px; }
+    .chat__win { padding: 12px; gap: 10px; }
+    .metrics { gap: 0; }
+    .metrics li { padding: 2px 10px; font-size: 16px; }
+    .eq { font-size: 24px; }
+    figcaption { font-size: 11px; }
+    .nope li { font-size: 20px; }
+    .tbl { font-size: 15px; }
+    .slide__heading { font-size: 28px; }
+    .slide__body { font-size: 17px; }
+    .tbl td { padding-block: 6px; }
+    .check { gap: 6px; }
+    .check label { padding: 8px 12px; font-size: 15px; }
+    .chips { margin-top: 6px; }
+    .chip { font-size: 11px; }
+    .reps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .rep li { gap: 6px; padding: 6px; font-size: 12px; }
     .slide[data-slide-check] { outline: 0; }
     .slide[data-slide-check]::after { display: none; }
     .deck-dots, .deck-counter, .deck-hints { display: none; }
@@ -577,7 +596,11 @@
   SlideEngine.prototype.restore = function() {
     var i = this.fromHash();
     if (i === null) { try { var j = parseInt(localStorage.getItem(this.storeKey), 10); if (j > 0 && j < this.total) i = j; } catch (e) {} }
-    if (i) { var self = this; this.current = i; setTimeout(function() { self.slides[i].scrollIntoView({ block: 'start', behavior: 'instant' }); }, 60); }
+    if (i) {
+      var self = this, jump = function() { self.slides[i].scrollIntoView({ block: 'start', behavior: 'instant' }); }; this.current = i; setTimeout(jump, 60);
+      // en teléfono las slides cambian de alto al cargar las fuentes
+      if (PHONE && document.fonts) document.fonts.ready.then(jump);
+    }
   };
   SlideEngine.prototype.observe = function() {
     var self = this, obs = new IntersectionObserver(function(entries) {
