@@ -264,6 +264,20 @@
     .split, .split--even { grid-template-columns: 1fr; }
     .reps, .pay { grid-template-columns: 1fr; }
   }
+  /* teléfono: cada slide crece con su contenido y se desplaza libre */
+  @media (max-width: 700px), (max-height: 480px) {
+    .deck { scroll-snap-type: none; }
+    .slide { height: auto; min-height: 100dvh; overflow: visible; scroll-snap-align: none; padding: 56px 24px; }
+    .slide[data-slide-check] { outline: 0; }
+    .slide[data-slide-check]::after { display: none; }
+    .deck-dots, .deck-counter, .deck-hints { display: none; }
+    .stepper .fig-svg, .stepper figcaption, .player button, .player input { display: none; }
+    .player { display: block; margin-top: 0; }
+    .cap li { display: block; margin-bottom: 16px; }
+    .cap li b { display: block; margin-bottom: 2px; }
+    .cap li b::after { content: ' · ' attr(data-n); }
+    .tbl th:nth-child(3), .tbl td.vis, .legend { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .caret { animation: none; }
   }
@@ -335,11 +349,11 @@
         <input type="range" min="1" max="5" value="5" aria-label="Etapa">
         <button type="button" data-go="1" aria-label="Etapa siguiente">→</button>
         <ol class="cap" aria-live="polite">
-          <li><b>1/5</b>Registramos qué responden los tres asistentes a consultas reales, sin el nombre de Patricia.</li>
-          <li><b>2/5</b>Revisamos sitio, directorios, ficha de Google y consistencia de los datos.</li>
-          <li><b>3/5</b>Corregimos y publicamos; Patricia aprueba todo texto clínico.</li>
-          <li><b>4/5</b>Repetimos la batería completa y comparamos con la línea base.</li>
-          <li><b>5/5</b>Durante 3 meses medimos, reportamos y ajustamos.</li>
+          <li><b data-n="Línea base">1/5</b>Registramos qué responden los tres asistentes a consultas reales, sin el nombre de Patricia.</li>
+          <li><b data-n="Auditoría">2/5</b>Revisamos sitio, directorios, ficha de Google y consistencia de los datos.</li>
+          <li><b data-n="Implementación">3/5</b>Corregimos y publicamos; Patricia aprueba todo texto clínico.</li>
+          <li><b data-n="Segunda medición">4/5</b>Repetimos la batería completa y comparamos con la línea base.</li>
+          <li><b data-n="Monitoreo">5/5</b>Durante 3 meses medimos, reportamos y ajustamos.</li>
         </ol>
       </div>
       <figcaption>En verde, lo que entrega cada etapa. Los ajustes del monitoreo vuelven a la implementación.</figcaption>
@@ -484,6 +498,8 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function() { requestAnimationFrame(checkSlideOverflow); });
   }
 
+  var PHONE = matchMedia('(max-width: 700px), (max-height: 480px)').matches, TH = PHONE ? .15 : .5;
+
   // ===== ENGINE (copy as is; only the visible strings are in Spanish) =====
   function SlideEngine() {
     this.deck = document.querySelector('.deck');
@@ -555,7 +571,7 @@
     addEventListener('hashchange', function() { var i = self.fromHash(); if (i !== null && i !== self.current) self.goTo(i); });
     var y0;
     this.deck.addEventListener('touchstart', function(e) { y0 = e.touches[0].clientY; }, { passive: true });
-    this.deck.addEventListener('touchend', function(e) { var dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dy) > 50) self.goTo(self.current + (dy > 0 ? 1 : -1)); });
+    this.deck.addEventListener('touchend', function(e) { if (PHONE) return; var dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dy) > 50) self.goTo(self.current + (dy > 0 ? 1 : -1)); });
   };
   SlideEngine.prototype.fromHash = function() { var m = /^#(?:slide-)?(\d+)$/.exec(location.hash); var i = m ? +m[1] - 1 : -1; return i >= 0 && i < this.total ? i : null; };
   SlideEngine.prototype.restore = function() {
@@ -566,7 +582,7 @@
   SlideEngine.prototype.observe = function() {
     var self = this, obs = new IntersectionObserver(function(entries) {
       entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); self.current = self.slides.indexOf(en.target); self.update(); } });
-    }, { threshold: .5 });
+    }, { threshold: TH });
     this.slides.forEach(function(s) { obs.observe(s); });
   };
   SlideEngine.prototype.goTo = function(i) { this.slides[Math.max(0, Math.min(i, this.total - 1))].scrollIntoView({ behavior: 'smooth' }); };
@@ -583,7 +599,7 @@
   // ===== MICROINTERACCIONES =====
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function once(slide, fn) {
-    var io = new IntersectionObserver(function(en) { if (en[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: .5 });
+    var io = new IntersectionObserver(function(en) { if (en[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: TH });
     io.observe(slide);
   }
   function link(scope, srcSel, attr, tgtSel) {
