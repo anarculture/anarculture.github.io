@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario de arranque · Dra. Patricia Uribe Vargas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%235ec4bb' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+    --text: #111111; --text-dim: #5a5853; --accent: #0d6b66; --accent-dim: rgba(13,107,102,.12);
+    --ok: #1d7443; --risk: #a01d48;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-body); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; font-size: 18px; line-height: 1.5; }
+  ::selection { background: var(--accent-dim); }
+  main { max-width: 760px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px) 96px; }
+
+  .label { font: 600 13px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .hero { min-height: 72vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 48px 0 40px; }
+  .hero h1 { font: 400 clamp(52px, 11vw, 112px)/.92 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 16px; border-top: 1px solid var(--border); font: 500 13px var(--font-mono); color: var(--text-dim); }
+  .lede { font-size: clamp(18px, 2.4vw, 21px); color: var(--text-dim); max-width: 44ch; text-wrap: pretty; }
+  .lede b { color: var(--text); font-weight: 600; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 24px; }
+  .fact { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .fact b { display: block; font: 400 30px/1 var(--font-display); }
+  .fact span { font-size: 14px; color: var(--text-dim); }
+  .warn { border-left: 3px solid var(--risk); background: #fff; padding: 14px 18px; border-radius: 0 10px 10px 0; font-size: 16px; }
+  .warn b { color: var(--risk); }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: rgba(251,251,249,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); margin: 40px calc(-1 * clamp(20px, 5vw, 40px)) 0; padding: 10px clamp(20px, 5vw, 40px); display: flex; align-items: center; gap: 14px; font: 500 13px var(--font-mono); color: var(--text-dim); }
+  .bar .track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .bar .fill { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .bar .saved { min-width: 9ch; text-align: right; }
+
+  section.block { padding-top: 56px; }
+  section.block > h2 { font: 400 clamp(32px, 5vw, 44px)/1.05 var(--font-display); letter-spacing: -.02em; margin: 6px 0 8px; text-wrap: balance; }
+  section.block > p.why { color: var(--text-dim); font-size: 16px; max-width: 52ch; }
+  .q { margin-top: 28px; }
+  .q > label, .q legend { display: block; font-weight: 600; font-size: 18px; line-height: 1.35; margin-bottom: 6px; text-wrap: pretty; }
+  .hint { font-size: 15px; color: var(--text-dim); margin-bottom: 10px; max-width: 60ch; }
+  .hint code { font: 500 14px var(--font-mono); overflow-wrap: anywhere; }
+  textarea { width: 100%; min-height: 96px; resize: vertical; font: 17px/1.45 var(--font-body); color: var(--text); background: #fff; border: 1px solid var(--border-bright); border-radius: 10px; padding: 12px 14px; }
+  textarea:focus-visible, input:focus-visible + span, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
+  fieldset { border: 0; }
+  .grid4 { display: grid; gap: 10px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .row > span:first-child { font-size: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills label { position: relative; cursor: pointer; }
+  .pills input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pills span { display: inline-block; padding: 6px 12px; border: 1px solid var(--border-bright); border-radius: 999px; font-size: 15px; background: #fff; }
+  .pills input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pills input:checked + span::before { content: "✓ "; }
+
+  details.steps { margin-bottom: 10px; background: var(--surface); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  details.steps summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  details.steps ol { padding: 8px 0 2px 22px; }
+  details.steps li { margin: 4px 0; }
+  .email { font: 600 15px var(--font-mono); background: var(--accent-dim); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  .send { margin-top: 64px; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .send h2 { font: 400 36px/1.05 var(--font-display); margin-bottom: 8px; }
+  .send p { color: var(--text-dim); font-size: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  button { font: 600 17px var(--font-body); padding: 14px 22px; border-radius: 10px; border: 1px solid var(--accent); cursor: pointer; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { background: #fff; color: var(--accent); }
+  button[disabled] { opacity: .6; cursor: wait; }
+  .status { margin-top: 14px; font-weight: 600; min-height: 1.5em; }
+  .status.ok { color: var(--ok); }
+  .status.err { color: var(--risk); }
+  .hp { position: absolute; left: -9999px; }
+  footer { margin-top: 48px; font: 500 13px var(--font-mono); color: var(--text-dim); }
+
+  @media (max-width: 600px) {
+    .facts { grid-template-columns: 1fr; }
+    .fact { display: flex; align-items: baseline; gap: 12px; }
+    .row { grid-template-columns: 1fr; }
+    .hero { min-height: 60vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar .fill { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="label">Postropical.ia · Cuestionario de arranque</p>
+  <h1>Cuéntenos de su práctica</h1>
+  <p class="lede">Con sus respuestas decidimos <b>qué consultas medimos</b> en ChatGPT, Gemini y Claude, y <b>qué corregimos primero</b> en su sitio y sus perfiles.</p>
+  <p class="meta"><span>Dra. Patricia Uribe Vargas</span><span>Odontología, Bogotá</span><span>Diciembre de 2026</span></p>
+</header>
+
+<div class="facts">
+  <div class="fact"><b>20–30 min</b><span>tiempo estimado</span></div>
+  <div class="fact"><b>Se guarda solo</b><span>en este dispositivo; puede volver después</span></div>
+  <div class="fact"><b>«No sé»</b><span>también es una respuesta útil</span></div>
+</div>
+<p class="warn"><b>No escriba datos de pacientes ni información clínica de casos.</b> Tampoco escriba contraseñas: los accesos se dan por invitación, en la sección 5.</p>
+
+<div class="bar" aria-hidden="true"><span id="count">0 de 0</span><div class="track"><div class="fill" id="fill"></div></div><span class="saved" id="saved"></span></div>
+
+<form id="f" action="https://formsubmit.co/hola@postropicalia.com" method="POST">
+<input type="hidden" name="_subject" value="Cuestionario de arranque · Dra. Patricia Uribe">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://postropicalia.com/propuestas/patricia-uribe/cuestionario/?enviado=1">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section class="block">
+  <p class="label">1 · Su enfoque y sus servicios</p>
+  <h2>Cómo describe usted su práctica</h2>
+  <p class="why">En internet, «odontología holística» suele referirse a otra cosa (biológica, neurofocal o biocompatible). Necesitamos sus palabras, no las nuestras.</p>
+
+  <div class="q"><label for="q1">¿Qué significa para usted «sonrisa holística»?</label>
+    <textarea id="q1" name="1.1 Qué significa «sonrisa holística»"></textarea></div>
+
+  <fieldset class="q"><legend>¿Practica alguno de estos enfoques?</legend>
+    <p class="hint">Marque una opción en cada fila.</p>
+    <div class="grid4">
+      <div class="row"><span id="e1">Odontología biológica</span><div class="pills" role="radiogroup" aria-labelledby="e1">
+        <label><input type="radio" name="1.2 Biológica" value="Sí"><span>Sí</span></label><label><input type="radio" name="1.2 Biológica" value="En parte"><span>En parte</span></label><label><input type="radio" name="1.2 Biológica" value="No"><span>No</span></label><label><input type="radio" name="1.2 Biológica" value="No sé"><span>No sé</span></label></div></div>
+      <div class="row"><span id="e2">Odontología neurofocal</span><div class="pills" role="radiogroup" aria-labelledby="e2">
+        <label><input type="radio" name="1.2 Neurofocal" value="Sí"><span>Sí</span></label><label><input type="radio" name="1.2 Neurofocal" value="En parte"><span>En parte</span></label><label><input type="radio" name="1.2 Neurofocal" value="No"><span>No</span></label><label><input type="radio" name="1.2 Neurofocal" value="No sé"><span>No sé</span></label></div></div>
+      <div class="row"><span id="e3">Odontología biocompatible (materiales sin metal, retiro de amalgamas)</span><div class="pills" role="radiogroup" aria-labelledby="e3">
+        <label><input type="radio" name="1.2 Biocompatible" value="Sí"><span>Sí</span></label><label><input type="radio" name="1.2 Biocompatible" value="En parte"><span>En parte</span></label><label><input type="radio" name="1.2 Biocompatible" value="No"><span>No</span></label><label><input type="radio" name="1.2 Biocompatible" value="No sé"><span>No sé</span></label></div></div>
+      <div class="row"><span id="e4">Odontología integrativa</span><div class="pills" role="radiogroup" aria-labelledby="e4">
+        <label><input type="radio" name="1.2 Integrativa" value="Sí"><span>Sí</span></label><label><input type="radio" name="1.2 Integrativa" value="En parte"><span>En parte</span></label><label><input type="radio" name="1.2 Integrativa" value="No"><span>No</span></label><label><input type="radio" name="1.2 Integrativa" value="No sé"><span>No sé</span></label></div></div>
+    </div>
+  </fieldset>
+
+  <div class="q"><label for="q3">¿Qué procedimientos quiere que le traigan más pacientes? Ordénelos de más a menos importante.</label>
+    <p class="hint" id="q3h">Ejemplos: diseño de sonrisa, carillas, rehabilitación oral digital, implantes, prótesis, odontología antienvejecimiento.</p>
+    <textarea id="q3" name="1.3 Procedimientos a promover (en orden)" aria-describedby="q3h"></textarea></div>
+  <div class="q"><label for="q4">¿Qué servicios o términos NO quiere que asocien con usted?</label>
+    <textarea id="q4" name="1.4 Servicios o términos a evitar"></textarea></div>
+  <div class="q"><label for="q5">¿Qué la diferencia de otros odontólogos estéticos en Bogotá?</label>
+    <textarea id="q5" name="1.5 Diferenciación"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">2 · Los pacientes que quiere atraer</p>
+  <h2>A quién quiere llegar</h2>
+  <div class="q"><label for="q6">¿Cómo describiría a su paciente ideal?</label>
+    <textarea id="q6" name="2.1 Paciente ideal"></textarea></div>
+  <div class="q"><label for="q7">¿De qué zonas o ciudades vienen, o quiere que vengan?</label>
+    <textarea id="q7" name="2.2 Zonas o ciudades"></textarea></div>
+  <div class="q"><label for="q8">¿Atiende en otros idiomas además del español?</label>
+    <textarea id="q8" name="2.3 Idiomas"></textarea></div>
+  <div class="q"><label for="q9">¿Cómo agenda hoy un paciente nuevo su valoración?</label>
+    <p class="hint" id="q9h">Ejemplos: WhatsApp, llamada, formulario web, Doctoralia.</p>
+    <textarea id="q9" name="2.4 Cómo se agenda la valoración" aria-describedby="q9h"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">3 · Sus datos de identidad</p>
+  <h2>Los mismos datos en todas partes</h2>
+  <p class="why">Los asistentes comparan su sitio, Google y los directorios. Si los datos no coinciden, confían menos en ellos.</p>
+  <div class="q"><label for="q10">¿Cuál es su dirección de consultorio vigente?</label>
+    <p class="hint" id="q10h">Su web dice Carrera 16 #84A-09, consultorios 301-302. Celidoc dice Carrera 16 #82-74.</p>
+    <textarea id="q10" name="3.1 Dirección vigente" aria-describedby="q10h"></textarea></div>
+  <div class="q"><label for="q11">¿Cómo quiere que aparezca su nombre profesional?</label>
+    <p class="hint" id="q11h">Por ejemplo: «Dra. Patricia Uribe Vargas».</p>
+    <textarea id="q11" name="3.2 Nombre profesional" aria-describedby="q11h"></textarea></div>
+  <div class="q"><label for="q12">¿Qué teléfono y qué WhatsApp deben aparecer en todas partes?</label>
+    <textarea id="q12" name="3.3 Teléfono y WhatsApp"></textarea></div>
+  <div class="q"><label for="q13">¿Cuál es su horario de atención?</label>
+    <textarea id="q13" name="3.4 Horario"></textarea></div>
+  <div class="q"><label for="q14">¿Cuál es su número de registro en ReTHUS?</label>
+    <textarea id="q14" name="3.5 ReTHUS"></textarea></div>
+  <div class="q"><label for="q15">¿Su consultorio está habilitado en REPS? Si es así, ¿con qué nombre o código?</label>
+    <textarea id="q15" name="3.6 REPS"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">4 · Credenciales y respaldo</p>
+  <h2>Lo que podemos publicar</h2>
+  <div class="q"><label for="q16">¿Cuáles de sus títulos, especializaciones y certificaciones podemos publicar?</label>
+    <p class="hint" id="q16h">Tome como base su página de perfil (doctorapatriciauribe.com/perfil/). Indique si alguna está desactualizada.</p>
+    <textarea id="q16" name="4.1 Credenciales publicables" aria-describedby="q16h"></textarea></div>
+  <div class="q"><label for="q17">¿Cuáles de esas credenciales puede respaldar con un diploma o certificado si un directorio lo pide?</label>
+    <textarea id="q17" name="4.2 Credenciales con respaldo"></textarea></div>
+  <div class="q"><label for="q18">¿A qué asociaciones o sociedades profesionales pertenece hoy?</label>
+    <textarea id="q18" name="4.3 Asociaciones"></textarea></div>
+  <div class="q"><label for="q19">¿Ha dado conferencias, publicado artículos o salido en prensa sin pagar por ello?</label>
+    <p class="hint" id="q19h">Una mención independiente pesa más que un contenido pagado. El artículo de Semana de julio de 2026 aparece como contenido en colaboración.</p>
+    <textarea id="q19" name="4.4 Prensa y conferencias independientes" aria-describedby="q19h"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">5 · Accesos</p>
+  <h2>Solo lectura, por invitación</h2>
+  <p class="why">Invite a <span class="email">hola@postropicalia.com</span> en cada cuenta. No necesitamos ni queremos sus contraseñas.</p>
+
+  <fieldset class="q"><legend id="a1">Google Search Console</legend>
+    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra Search Console y elija su sitio.</li><li>Configuración → Usuarios y permisos → Agregar usuario.</li><li>Escriba <span class="email">hola@postropicalia.com</span> y elija el permiso «Restringido».</li></ol></details>
+    <div class="pills" role="radiogroup" aria-labelledby="a1">
+      <label><input type="radio" name="5.1 Search Console" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="5.1 Search Console" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="5.1 Search Console" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="5.1 Search Console" value="No sé"><span>No sé</span></label></div>
+  </fieldset>
+  <fieldset class="q"><legend id="a2">Google Analytics 4</legend>
+    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra Analytics → Administrar.</li><li>Administración de acceso a la propiedad → botón «+» → Agregar usuarios.</li><li>Escriba <span class="email">hola@postropicalia.com</span> y elija el rol «Lector».</li></ol></details>
+    <div class="pills" role="radiogroup" aria-labelledby="a2">
+      <label><input type="radio" name="5.2 Analytics" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="5.2 Analytics" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="5.2 Analytics" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="5.2 Analytics" value="No sé"><span>No sé</span></label></div>
+  </fieldset>
+  <fieldset class="q"><legend id="a3">Perfil de Empresa en Google (su ficha de Maps)</legend>
+    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra su perfil en Google.</li><li>Menú ⋮ → Configuración del perfil → Gestores → Agregar.</li><li>Escriba <span class="email">hola@postropicalia.com</span> y elija el rol «Administrador».</li></ol></details>
+    <div class="pills" role="radiogroup" aria-labelledby="a3">
+      <label><input type="radio" name="5.3 Perfil de Empresa" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="5.3 Perfil de Empresa" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="5.3 Perfil de Empresa" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="5.3 Perfil de Empresa" value="No sé"><span>No sé</span></label></div>
+  </fieldset>
+  <div class="q"><label for="q23">Si no tiene alguna de estas cuentas o no sabe quién la creó, cuéntenos.</label>
+    <textarea id="q23" name="5.4 Notas sobre las cuentas"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">6 · Su sitio web</p>
+  <h2>Quién mantiene qué</h2>
+  <div class="q"><label for="q24">¿Quién administra hoy su sitio web?</label>
+    <textarea id="q24" name="6.1 Quién administra el sitio"></textarea></div>
+  <div class="q"><label for="q25">¿En qué plataforma está hecho (WordPress, Wix u otra)?</label>
+    <textarea id="q25" name="6.2 Plataforma del sitio"></textarea></div>
+  <div class="q"><label for="q26">¿Quién maneja sus redes sociales y sus perfiles en Doctoralia y Doctoranytime?</label>
+    <textarea id="q26" name="6.3 Quién maneja redes y directorios"></textarea></div>
+  <div class="q"><label for="q27">¿Han medido algún resultado de la web, Instagram o los directorios? ¿Cuál?</label>
+    <p class="hint" id="q27h">Ejemplos: pacientes que llegaron por Instagram, mensajes por mes, citas desde Doctoralia.</p>
+    <textarea id="q27" name="6.4 Resultados medidos" aria-describedby="q27h"></textarea></div>
+  <div class="q"><label for="q28">¿Las páginas «/sonrisas-holisticas/» y «/sonrisa-holistica/» tienen funciones distintas, o una repite a la otra?</label>
+    <textarea id="q28" name="6.5 Páginas de sonrisa holística"></textarea></div>
+  <div class="q"><label for="q29">¿Tiene alguna relación con el sitio odontologiaantienvejecimiento.com? ¿Quién lo administra?</label>
+    <textarea id="q29" name="6.6 odontologiaantienvejecimiento.com"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">7 · Aprobaciones</p>
+  <h2>Nada se publica sin su visto bueno</h2>
+  <div class="q"><label for="q30">¿Quién aprueba los textos clínicos antes de publicarlos?</label>
+    <textarea id="q30" name="7.1 Aprueba textos clínicos"></textarea></div>
+  <div class="q"><label for="q31">¿Quién aprueba los cambios técnicos en el sitio y en los perfiles?</label>
+    <textarea id="q31" name="7.2 Aprueba cambios técnicos"></textarea></div>
+  <div class="q"><label for="q32">¿Por qué medio prefiere recibir los textos para aprobar?</label>
+    <textarea id="q32" name="7.3 Medio para aprobar textos"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">8 · Contactos y citas</p>
+  <h2>Cómo llegan los pacientes</h2>
+  <div class="q"><label for="q33">¿Llevan registro de cuántos pacientes nuevos contactan o agendan cada mes?</label>
+    <p class="hint" id="q33h">Solo cifras totales, sin datos de pacientes.</p>
+    <textarea id="q33" name="8.1 Registro mensual de contactos" aria-describedby="q33h"></textarea></div>
+  <div class="q"><label for="q34">¿Les preguntan a los pacientes nuevos cómo los conocieron?</label>
+    <textarea id="q34" name="8.2 Preguntan cómo los conocieron"></textarea></div>
+  <div class="q"><label for="q35">¿Podemos agregar «un asistente de IA (ChatGPT, Gemini…)» como opción a esa pregunta?</label>
+    <textarea id="q35" name="8.3 Opción «asistente de IA»"></textarea></div>
+</section>
+
+<section class="block">
+  <p class="label">9 · ¿Algo más?</p>
+  <h2>Lo que no le preguntamos</h2>
+  <div class="q"><label for="q36">¿Hay algo que no le preguntamos y que debamos saber?</label>
+    <textarea id="q36" name="9.1 Algo más"></textarea></div>
+</section>
+
+<div class="send">
+  <h2>Enviar sus respuestas</h2>
+  <p>Puede enviar aunque falten preguntas. Si luego quiere completar algo, vuelva a esta página y envíe de nuevo.</p>
+  <div class="actions">
+    <button type="submit" class="primary" id="go">Enviar respuestas</button>
+    <button type="button" class="secondary" id="copy" hidden>Copiar respuestas</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</div>
+</form>
+
+<footer>Postropical.ia · hola@postropicalia.com</footer>
+</main>
+
+<script>
+(() => {
+  const f = document.getElementById('f'), KEY = 'pu-cuestionario-v1';
+  const $ = id => document.getElementById(id), status = $('status'), copy = $('copy');
+  const fields = () => [...f.elements].filter(e => e.name && !e.name.startsWith('_'));
+  const names = [...new Set(fields().map(e => e.name))];
+
+  const data = () => {
+    const d = {};
+    for (const e of fields()) if ((e.type !== 'radio' || e.checked) && e.value.trim()) d[e.name] = e.value.trim();
+    return d;
+  };
+  const progress = () => {
+    const n = Object.keys(data()).length;
+    $('count').textContent = n + ' de ' + names.length;
+    $('fill').style.width = (100 * n / names.length) + '%';
+  };
+  const say = (msg, cls) => { status.textContent = msg; status.className = 'status ' + (cls || ''); };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    for (const e of fields()) if (e.name in saved) e.type === 'radio' ? (e.checked = e.value === saved[e.name]) : (e.value = saved[e.name]);
+  } catch {}
+  progress();
+  if (new URLSearchParams(location.search).has('enviado')) say('Recibimos sus respuestas. Gracias.', 'ok');
+
+  let t;
+  f.addEventListener('input', () => {
+    progress();
+    clearTimeout(t);
+    t = setTimeout(() => {
+      try { localStorage.setItem(KEY, JSON.stringify(data())); $('saved').textContent = 'Guardado'; } catch {}
+    }, 400);
+  });
+
+  const text = () => Object.entries(data()).map(([k, v]) => k + ':\n' + v).join('\n\n');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text()); say('Copiado. Péguelo en un correo a hola@postropicalia.com o por WhatsApp.', 'ok'); }
+    catch { say('No se pudo copiar. Escríbanos a hola@postropicalia.com.', 'err'); }
+  });
+
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const d = data();
+    if (!Object.keys(d).length) return say('Aún no hay respuestas para enviar.', 'err');
+    const go = $('go'); go.disabled = true; say('Enviando…');
+    const body = new FormData(f);
+    try {
+      const r = await fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body });
+      const j = await r.json();
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      say('Recibimos sus respuestas. Gracias.', 'ok');
+    } catch {
+      say('No se pudo enviar. Sus respuestas siguen guardadas: use «Copiar respuestas» y envíelas por correo o WhatsApp.', 'err');
+      copy.hidden = false;
+    } finally { go.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
