@@ -50,7 +50,12 @@
   .q > label, .q legend { display: block; font-weight: 600; font-size: 18px; line-height: 1.35; margin-bottom: 6px; text-wrap: pretty; }
   .hint { font-size: 15px; color: var(--text-dim); margin-bottom: 10px; max-width: 60ch; }
   .hint code { font: 500 14px var(--font-mono); overflow-wrap: anywhere; }
-  textarea { width: 100%; min-height: 96px; resize: vertical; font: 17px/1.45 var(--font-body); color: var(--text); background: #fff; border: 1px solid var(--border-bright); border-radius: 10px; padding: 12px 14px; }
+  textarea, input[type=text] { width: 100%; font: 17px/1.45 var(--font-body); color: var(--text); background: #fff; border: 1px solid var(--border-bright); border-radius: 10px; padding: 12px 14px; }
+  textarea { min-height: 96px; resize: vertical; }
+  .other { display: block; font-size: 15px; color: var(--text-dim); margin: 14px 0 6px; }
+  .opt { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); margin-left: 6px; }
+  .pills.stack { flex-direction: column; align-items: flex-start; }
+  input[type=text]:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
   textarea:focus-visible, input:focus-visible + span, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
   fieldset { border: 0; }
@@ -103,11 +108,11 @@
 </header>
 
 <div class="facts">
-  <div class="fact"><b>20–30 min</b><span>tiempo estimado</span></div>
+  <div class="fact"><b>5 min</b><span>tiempo estimado</span></div>
   <div class="fact"><b>Se guarda solo</b><span>en este dispositivo; puede volver después</span></div>
   <div class="fact"><b>«No sé»</b><span>también es una respuesta útil</span></div>
 </div>
-<p class="warn"><b>No escriba datos de pacientes ni información clínica de casos.</b> Tampoco escriba contraseñas: los accesos se dan por invitación, en la sección 5.</p>
+<p class="warn"><b>No escriba datos de pacientes ni información clínica de casos.</b> Tampoco escriba contraseñas: los accesos se dan por invitación, en la sección 4.</p>
 
 <div class="bar" aria-hidden="true"><span id="count">0 de 0</span><div class="track"><div class="fill" id="fill"></div></div><span class="saved" id="saved"></span></div>
 
@@ -140,134 +145,76 @@
     </div>
   </fieldset>
 
-  <div class="q"><label for="q3">¿Qué procedimientos quiere que le traigan más pacientes? Ordénelos de más a menos importante.</label>
-    <p class="hint" id="q3h">Ejemplos: diseño de sonrisa, carillas, rehabilitación oral digital, implantes, prótesis, odontología antienvejecimiento.</p>
-    <textarea id="q3" name="1.3 Procedimientos a promover (en orden)" aria-describedby="q3h"></textarea></div>
-  <div class="q"><label for="q4">¿Qué servicios o términos NO quiere que asocien con usted?</label>
-    <textarea id="q4" name="1.4 Servicios o términos a evitar"></textarea></div>
-  <div class="q"><label for="q5">¿Qué la diferencia de otros odontólogos estéticos en Bogotá?</label>
-    <textarea id="q5" name="1.5 Diferenciación"></textarea></div>
+  <fieldset class="q"><legend>¿Qué procedimientos quiere que le traigan más pacientes?</legend>
+    <p class="hint">Marque hasta 3.</p>
+    <div class="pills">
+      <label><input type="checkbox" name="1.3 Procedimientos a promover" value="Diseño de sonrisa"><span>Diseño de sonrisa</span></label>
+      <label><input type="checkbox" name="1.3 Procedimientos a promover" value="Carillas"><span>Carillas</span></label>
+      <label><input type="checkbox" name="1.3 Procedimientos a promover" value="Rehabilitación oral digital"><span>Rehabilitación oral digital</span></label>
+      <label><input type="checkbox" name="1.3 Procedimientos a promover" value="Implantes"><span>Implantes</span></label>
+      <label><input type="checkbox" name="1.3 Procedimientos a promover" value="Prótesis"><span>Prótesis</span></label>
+      <label><input type="checkbox" name="1.3 Procedimientos a promover" value="Odontología antienvejecimiento"><span>Odontología antienvejecimiento</span></label>
+    </div>
+    <label class="other" for="q3o">Otro</label>
+    <input type="text" id="q3o" name="1.3 Otro procedimiento">
+  </fieldset>
 </section>
 
 <section class="block">
   <p class="label">2 · Los pacientes que quiere atraer</p>
   <h2>A quién quiere llegar</h2>
-  <div class="q"><label for="q6">¿Cómo describiría a su paciente ideal?</label>
-    <textarea id="q6" name="2.1 Paciente ideal"></textarea></div>
-  <div class="q"><label for="q7">¿De qué zonas o ciudades vienen, o quiere que vengan?</label>
-    <textarea id="q7" name="2.2 Zonas o ciudades"></textarea></div>
-  <div class="q"><label for="q8">¿Atiende en otros idiomas además del español?</label>
-    <textarea id="q8" name="2.3 Idiomas"></textarea></div>
-  <div class="q"><label for="q9">¿Cómo agenda hoy un paciente nuevo su valoración?</label>
-    <p class="hint" id="q9h">Ejemplos: WhatsApp, llamada, formulario web, Doctoralia.</p>
-    <textarea id="q9" name="2.4 Cómo se agenda la valoración" aria-describedby="q9h"></textarea></div>
+  <div class="q"><label for="q4">¿Qué paciente quiere atraer y de qué zonas viene? <span class="opt">Opcional</span></label>
+    <textarea id="q4" name="2.1 Paciente y zonas"></textarea></div>
+  <fieldset class="q"><legend id="l5">¿Atiende consultas en inglés?</legend>
+    <div class="pills" role="radiogroup" aria-labelledby="l5">
+      <label><input type="radio" name="2.2 Atiende en inglés" value="Sí"><span>Sí</span></label><label><input type="radio" name="2.2 Atiende en inglés" value="No"><span>No</span></label></div>
+  </fieldset>
 </section>
 
 <section class="block">
-  <p class="label">3 · Sus datos de identidad</p>
+  <p class="label">3 · Sus datos de contacto</p>
   <h2>Los mismos datos en todas partes</h2>
   <p class="why">Los asistentes comparan su sitio, Google y los directorios. Si los datos no coinciden, confían menos en ellos.</p>
-  <div class="q"><label for="q10">¿Cuál es su dirección de consultorio vigente?</label>
-    <p class="hint" id="q10h">Su web dice Carrera 16 #84A-09, consultorios 301-302. Celidoc dice Carrera 16 #82-74.</p>
-    <textarea id="q10" name="3.1 Dirección vigente" aria-describedby="q10h"></textarea></div>
-  <div class="q"><label for="q11">¿Cómo quiere que aparezca su nombre profesional?</label>
-    <p class="hint" id="q11h">Por ejemplo: «Dra. Patricia Uribe Vargas».</p>
-    <textarea id="q11" name="3.2 Nombre profesional" aria-describedby="q11h"></textarea></div>
-  <div class="q"><label for="q12">¿Qué teléfono y qué WhatsApp deben aparecer en todas partes?</label>
-    <textarea id="q12" name="3.3 Teléfono y WhatsApp"></textarea></div>
-  <div class="q"><label for="q13">¿Cuál es su horario de atención?</label>
-    <textarea id="q13" name="3.4 Horario"></textarea></div>
-  <div class="q"><label for="q14">¿Cuál es su número de registro en ReTHUS?</label>
-    <textarea id="q14" name="3.5 ReTHUS"></textarea></div>
-  <div class="q"><label for="q15">¿Su consultorio está habilitado en REPS? Si es así, ¿con qué nombre o código?</label>
-    <textarea id="q15" name="3.6 REPS"></textarea></div>
+  <fieldset class="q"><legend id="l6">¿Cuál es su dirección de consultorio vigente?</legend>
+    <div class="pills stack" role="radiogroup" aria-labelledby="l6">
+      <label><input type="radio" name="3.1 Dirección vigente" value="Carrera 16 #84A-09, consultorios 301-302"><span>Carrera 16 #84A-09, consultorios 301-302 · la de su web</span></label>
+      <label><input type="radio" name="3.1 Dirección vigente" value="Carrera 16 #82-74"><span>Carrera 16 #82-74 · la de Celidoc</span></label>
+      <label><input type="radio" name="3.1 Dirección vigente" value="Otra"><span>Otra</span></label>
+    </div>
+    <label class="other" for="q6o">Si es otra, ¿cuál?</label>
+    <input type="text" id="q6o" name="3.1 Otra dirección">
+  </fieldset>
+  <div class="q"><label for="q7">¿Qué teléfono o WhatsApp deben ver los pacientes?</label>
+    <input type="text" id="q7" name="3.2 Teléfono o WhatsApp" inputmode="tel" autocomplete="off"></div>
 </section>
 
 <section class="block">
-  <p class="label">4 · Credenciales y respaldo</p>
-  <h2>Lo que podemos publicar</h2>
-  <div class="q"><label for="q16">¿Cuáles de sus títulos, especializaciones y certificaciones podemos publicar?</label>
-    <p class="hint" id="q16h">Tome como base su página de perfil (doctorapatriciauribe.com/perfil/). Indique si alguna está desactualizada.</p>
-    <textarea id="q16" name="4.1 Credenciales publicables" aria-describedby="q16h"></textarea></div>
-  <div class="q"><label for="q17">¿Cuáles de esas credenciales puede respaldar con un diploma o certificado si un directorio lo pide?</label>
-    <textarea id="q17" name="4.2 Credenciales con respaldo"></textarea></div>
-  <div class="q"><label for="q18">¿A qué asociaciones o sociedades profesionales pertenece hoy?</label>
-    <textarea id="q18" name="4.3 Asociaciones"></textarea></div>
-  <div class="q"><label for="q19">¿Ha dado conferencias, publicado artículos o salido en prensa sin pagar por ello?</label>
-    <p class="hint" id="q19h">Una mención independiente pesa más que un contenido pagado. El artículo de Semana de julio de 2026 aparece como contenido en colaboración.</p>
-    <textarea id="q19" name="4.4 Prensa y conferencias independientes" aria-describedby="q19h"></textarea></div>
-</section>
-
-<section class="block">
-  <p class="label">5 · Accesos</p>
+  <p class="label">4 · Accesos</p>
   <h2>Solo lectura, por invitación</h2>
-  <p class="why">Invite a <span class="email">hola@postropicalia.com</span> en cada cuenta. No necesitamos ni queremos sus contraseñas.</p>
+  <p class="why">Invite a <span class="email">mauricioadb@gmail.com</span> en cada cuenta. No necesitamos ni queremos sus contraseñas.</p>
 
   <fieldset class="q"><legend id="a1">Google Search Console</legend>
-    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra Search Console y elija su sitio.</li><li>Configuración → Usuarios y permisos → Agregar usuario.</li><li>Escriba <span class="email">hola@postropicalia.com</span> y elija el permiso «Restringido».</li></ol></details>
+    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra Search Console y elija su sitio.</li><li>Configuración → Usuarios y permisos → Agregar usuario.</li><li>Escriba <span class="email">mauricioadb@gmail.com</span> y elija el permiso «Restringido».</li></ol></details>
     <div class="pills" role="radiogroup" aria-labelledby="a1">
-      <label><input type="radio" name="5.1 Search Console" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="5.1 Search Console" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="5.1 Search Console" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="5.1 Search Console" value="No sé"><span>No sé</span></label></div>
+      <label><input type="radio" name="4.1 Search Console" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="4.1 Search Console" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="4.1 Search Console" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="4.1 Search Console" value="No sé"><span>No sé</span></label></div>
   </fieldset>
   <fieldset class="q"><legend id="a2">Google Analytics 4</legend>
-    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra Analytics → Administrar.</li><li>Administración de acceso a la propiedad → botón «+» → Agregar usuarios.</li><li>Escriba <span class="email">hola@postropicalia.com</span> y elija el rol «Lector».</li></ol></details>
+    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra Analytics → Administrar.</li><li>Administración de acceso a la propiedad → botón «+» → Agregar usuarios.</li><li>Escriba <span class="email">mauricioadb@gmail.com</span> y elija el rol «Lector».</li></ol></details>
     <div class="pills" role="radiogroup" aria-labelledby="a2">
-      <label><input type="radio" name="5.2 Analytics" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="5.2 Analytics" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="5.2 Analytics" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="5.2 Analytics" value="No sé"><span>No sé</span></label></div>
+      <label><input type="radio" name="4.2 Analytics" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="4.2 Analytics" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="4.2 Analytics" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="4.2 Analytics" value="No sé"><span>No sé</span></label></div>
   </fieldset>
   <fieldset class="q"><legend id="a3">Perfil de Empresa en Google (su ficha de Maps)</legend>
-    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra su perfil en Google.</li><li>Menú ⋮ → Configuración del perfil → Gestores → Agregar.</li><li>Escriba <span class="email">hola@postropicalia.com</span> y elija el rol «Administrador».</li></ol></details>
+    <details class="steps"><summary>Cómo dar el acceso</summary><ol><li>Abra su perfil en Google.</li><li>Menú ⋮ → Configuración del perfil → Gestores → Agregar.</li><li>Escriba <span class="email">mauricioadb@gmail.com</span> y elija el rol «Administrador».</li></ol></details>
     <div class="pills" role="radiogroup" aria-labelledby="a3">
-      <label><input type="radio" name="5.3 Perfil de Empresa" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="5.3 Perfil de Empresa" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="5.3 Perfil de Empresa" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="5.3 Perfil de Empresa" value="No sé"><span>No sé</span></label></div>
+      <label><input type="radio" name="4.3 Perfil de Empresa" value="Ya lo hice"><span>Ya lo hice</span></label><label><input type="radio" name="4.3 Perfil de Empresa" value="Necesito ayuda"><span>Necesito ayuda</span></label><label><input type="radio" name="4.3 Perfil de Empresa" value="No tengo esta cuenta"><span>No tengo esta cuenta</span></label><label><input type="radio" name="4.3 Perfil de Empresa" value="No sé"><span>No sé</span></label></div>
   </fieldset>
-  <div class="q"><label for="q23">Si no tiene alguna de estas cuentas o no sabe quién la creó, cuéntenos.</label>
-    <textarea id="q23" name="5.4 Notas sobre las cuentas"></textarea></div>
 </section>
 
 <section class="block">
-  <p class="label">6 · Su sitio web</p>
-  <h2>Quién mantiene qué</h2>
-  <div class="q"><label for="q24">¿Quién administra hoy su sitio web?</label>
-    <textarea id="q24" name="6.1 Quién administra el sitio"></textarea></div>
-  <div class="q"><label for="q25">¿En qué plataforma está hecho (WordPress, Wix u otra)?</label>
-    <textarea id="q25" name="6.2 Plataforma del sitio"></textarea></div>
-  <div class="q"><label for="q26">¿Quién maneja sus redes sociales y sus perfiles en Doctoralia y Doctoranytime?</label>
-    <textarea id="q26" name="6.3 Quién maneja redes y directorios"></textarea></div>
-  <div class="q"><label for="q27">¿Han medido algún resultado de la web, Instagram o los directorios? ¿Cuál?</label>
-    <p class="hint" id="q27h">Ejemplos: pacientes que llegaron por Instagram, mensajes por mes, citas desde Doctoralia.</p>
-    <textarea id="q27" name="6.4 Resultados medidos" aria-describedby="q27h"></textarea></div>
-  <div class="q"><label for="q28">¿Las páginas «/sonrisas-holisticas/» y «/sonrisa-holistica/» tienen funciones distintas, o una repite a la otra?</label>
-    <textarea id="q28" name="6.5 Páginas de sonrisa holística"></textarea></div>
-  <div class="q"><label for="q29">¿Tiene alguna relación con el sitio odontologiaantienvejecimiento.com? ¿Quién lo administra?</label>
-    <textarea id="q29" name="6.6 odontologiaantienvejecimiento.com"></textarea></div>
-</section>
-
-<section class="block">
-  <p class="label">7 · Aprobaciones</p>
-  <h2>Nada se publica sin su visto bueno</h2>
-  <div class="q"><label for="q30">¿Quién aprueba los textos clínicos antes de publicarlos?</label>
-    <textarea id="q30" name="7.1 Aprueba textos clínicos"></textarea></div>
-  <div class="q"><label for="q31">¿Quién aprueba los cambios técnicos en el sitio y en los perfiles?</label>
-    <textarea id="q31" name="7.2 Aprueba cambios técnicos"></textarea></div>
-  <div class="q"><label for="q32">¿Por qué medio prefiere recibir los textos para aprobar?</label>
-    <textarea id="q32" name="7.3 Medio para aprobar textos"></textarea></div>
-</section>
-
-<section class="block">
-  <p class="label">8 · Contactos y citas</p>
-  <h2>Cómo llegan los pacientes</h2>
-  <div class="q"><label for="q33">¿Llevan registro de cuántos pacientes nuevos contactan o agendan cada mes?</label>
-    <p class="hint" id="q33h">Solo cifras totales, sin datos de pacientes.</p>
-    <textarea id="q33" name="8.1 Registro mensual de contactos" aria-describedby="q33h"></textarea></div>
-  <div class="q"><label for="q34">¿Les preguntan a los pacientes nuevos cómo los conocieron?</label>
-    <textarea id="q34" name="8.2 Preguntan cómo los conocieron"></textarea></div>
-  <div class="q"><label for="q35">¿Podemos agregar «un asistente de IA (ChatGPT, Gemini…)» como opción a esa pregunta?</label>
-    <textarea id="q35" name="8.3 Opción «asistente de IA»"></textarea></div>
-</section>
-
-<section class="block">
-  <p class="label">9 · ¿Algo más?</p>
+  <p class="label">5 · ¿Algo más?</p>
   <h2>Lo que no le preguntamos</h2>
-  <div class="q"><label for="q36">¿Hay algo que no le preguntamos y que debamos saber?</label>
-    <textarea id="q36" name="9.1 Algo más"></textarea></div>
+  <div class="q"><label for="q11">¿Hay algo que no le preguntamos y que debamos saber? <span class="opt">Opcional</span></label>
+    <textarea id="q11" name="5.1 Algo más"></textarea></div>
 </section>
 
 <div class="send">
@@ -286,38 +233,49 @@
 
 <script>
 (() => {
-  const f = document.getElementById('f'), KEY = 'pu-cuestionario-v1';
+  const f = document.getElementById('f'), KEY = 'pu-cuestionario-v2';
   const $ = id => document.getElementById(id), status = $('status'), copy = $('copy');
   const fields = () => [...f.elements].filter(e => e.name && !e.name.startsWith('_'));
-  const names = [...new Set(fields().map(e => e.name))];
+  const qs = [...f.querySelectorAll('.q')];
 
-  const data = () => {
+  const collect = () => {
     const d = {};
-    for (const e of fields()) if ((e.type !== 'radio' || e.checked) && e.value.trim()) d[e.name] = e.value.trim();
+    for (const e of fields()) {
+      if ((e.type === 'radio' || e.type === 'checkbox') && !e.checked) continue;
+      const v = e.value.trim();
+      if (v) (d[e.name] = d[e.name] || []).push(v);
+    }
     return d;
   };
+  const data = () => Object.fromEntries(Object.entries(collect()).map(([k, v]) => [k, v.join(', ')]));
   const progress = () => {
-    const n = Object.keys(data()).length;
-    $('count').textContent = n + ' de ' + names.length;
-    $('fill').style.width = (100 * n / names.length) + '%';
+    const d = collect();
+    const n = qs.filter(q => [...q.querySelectorAll('[name]')].some(e => e.name in d)).length;
+    $('count').textContent = n + ' de ' + qs.length;
+    $('fill').style.width = (100 * n / qs.length) + '%';
   };
   const say = (msg, cls) => { status.textContent = msg; status.className = 'status ' + (cls || ''); };
 
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-    for (const e of fields()) if (e.name in saved) e.type === 'radio' ? (e.checked = e.value === saved[e.name]) : (e.value = saved[e.name]);
+    for (const e of fields()) if (e.name in saved) {
+      if (e.type === 'radio' || e.type === 'checkbox') e.checked = saved[e.name].includes(e.value);
+      else e.value = saved[e.name][0];
+    }
   } catch {}
   progress();
   if (new URLSearchParams(location.search).has('enviado')) say('Recibimos sus respuestas. Gracias.', 'ok');
 
   let t;
-  f.addEventListener('input', () => {
+  const save = () => {
     progress();
     clearTimeout(t);
     t = setTimeout(() => {
-      try { localStorage.setItem(KEY, JSON.stringify(data())); $('saved').textContent = 'Guardado'; } catch {}
+      try { localStorage.setItem(KEY, JSON.stringify(collect())); $('saved').textContent = 'Guardado'; } catch {}
     }, 400);
-  });
+  };
+  f.addEventListener('input', save);
+  f.addEventListener('change', save);
 
   const text = () => Object.entries(data()).map(([k, v]) => k + ':\n' + v).join('\n\n');
   copy.addEventListener('click', async () => {
@@ -330,7 +288,9 @@
     const d = data();
     if (!Object.keys(d).length) return say('Aún no hay respuestas para enviar.', 'err');
     const go = $('go'); go.disabled = true; say('Enviando…');
-    const body = new FormData(f);
+    const body = new FormData();
+    for (const e of f.elements) if (e.name && e.name.startsWith('_')) body.append(e.name, e.value);
+    for (const [k, v] of Object.entries(d)) body.append(k, v);
     try {
       const r = await fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body });
       const j = await r.json();
