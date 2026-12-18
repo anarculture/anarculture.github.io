@@ -331,22 +331,22 @@
   .pd-br { display: flex; align-items: center; gap: 8px; font-weight: 800; margin-right: auto; }
   .pd-br small { display: block; font-size: 12px; font-weight: 500; color: var(--mu); }
   .pd-tag { font-size: 11.5px; font-weight: 700; background: var(--wb); color: var(--wf); border: 1px solid var(--wl); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
-  .pd-es { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pd-es button { border: 1px solid var(--ln); background: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 13px; min-height: 36px; }
-  .pd-es button[aria-pressed=true] { background: var(--mkt); border-color: var(--mk); color: var(--mkx); }
   .pd-bar { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
   .pd-pa { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; }
   .pd-pa li { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--ln); color: var(--mu); white-space: nowrap; }
   .pd-pa li.d { color: var(--okf); border-color: var(--okl); background: var(--okb); }
   .pd-pa li.c { background: var(--mk); border-color: var(--mk); color: #fff; font-weight: 700; }
-  .pd-hi { display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--ln); border-radius: 12px; padding: 8px 10px; margin-bottom: 12px; font-size: 13.5px; }
+  .pd-hi { position: relative; overflow: hidden; display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--ln); border-radius: 12px; padding: 8px 10px; margin-bottom: 12px; font-size: 13.5px; }
+  .pd-tm { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--mk); }
   .pd-hi p { flex: 1; }
   .pd .pd-hl { display: none; }
-  .pd-nx, .pd-rs { border: 0; border-radius: 10px; padding: 7px 12px; font-weight: 700; min-height: 38px; font-size: 13px; white-space: nowrap; }
-  .pd .pd-nx { background: var(--fg); color: #fff; }
-  .pd .pd-nx:disabled { opacity: .35; }
+  .pd-rs { border: 0; border-radius: 10px; padding: 7px 12px; font-weight: 700; min-height: 38px; font-size: 13px; white-space: nowrap; }
   .pd-rs { background: transparent; border: 1px solid var(--ln); min-height: 30px; padding: 4px 10px; font-weight: 600; font-size: 12px; flex: none; }
   .pd-tabs { display: none; }
+  .js .pd-pane:not(.off) .pd-ro { color: var(--mk); }
+  .pd-go { transition: transform .15s, filter .15s; }
+  .pd.pd-tap .pd-go { transform: scale(.96); filter: brightness(.88); }
+  @media (prefers-reduced-motion: reduce) { .pd.pd-tap .pd-go { transform: none; } }
   .pd-gr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
   .pd-ro { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mu); margin: 0 0 6px 4px !important; }
   .pd-cj { background: #fff; border: 1px solid var(--ln); border-radius: 22px; overflow: hidden; max-width: 340px; margin: 0 auto; }
@@ -422,7 +422,6 @@
     .pd { padding: 12px 10px; }
     .pd-gr { grid-template-columns: 1fr; gap: 18px; }
     .pd-hd { margin-bottom: 8px; }
-    .pd-es { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
     .pd-bar { align-items: center; flex-wrap: wrap; }
     .pd-pa { flex-wrap: nowrap; gap: 6px; }
     .pd-pa li { padding: 0; min-width: 26px; line-height: 24px; text-align: center; font-weight: 600; }
@@ -431,12 +430,33 @@
     .pd-hi { align-items: stretch; }
     .pd-hi p { align-self: center; }
     .js .pd-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; padding: 4px; background: var(--ch); border-radius: 14px; }
-    .pd-tabs button { position: relative; border: 0; background: transparent; border-radius: 10px; padding: 6px 4px; min-height: 44px; font-weight: 700; font-size: 13.5px; line-height: 1.2; color: var(--mu); }
-    .pd-tabs button small { display: block; font-size: 11px; font-weight: 500; }
-    .pd-tabs button[aria-selected=true] { background: #fff; color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-    .pd-tabs button.nw::after { content: ''; position: absolute; top: 7px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--mk); box-shadow: 0 0 0 2px var(--ch); }
+    .pd-tabs > span { display: block; text-align: center; border-radius: 10px; padding: 6px 4px; font-weight: 700; font-size: 13.5px; line-height: 1.2; color: var(--mu); }
+    .pd-tabs > span small { display: block; font-size: 11px; font-weight: 500; }
+    .pd-tabs > span.on { background: #fff; color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
     .js .pd-pane.off { display: none; }
     .js .pd-ro { display: none; }
+  }
+  /* teléfono en vertical: la demo cabe entera en la pantalla mientras corre, porque lo nuevo de cada paso
+     aparece al pie del chat o de la caja; la caja se desplaza por dentro hasta lo que cambió */
+  @media (max-width: 700px) and (min-height: 560px) {
+    .slide--demo { height: 100dvh; min-height: 0; padding: 12px 8px; gap: 8px; }
+    .slide--demo .demo-note { font-size: 13px; line-height: 1.35; }
+    .demo-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .demo-shell .pd { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 8px; }
+    .pd-hd { flex-wrap: nowrap; margin-bottom: 6px; }
+    .pd-br small { display: none; }
+    .pd-bar { margin-bottom: 6px; }
+    .pd-hi { margin-bottom: 8px; padding: 6px 10px; font-size: 13px; }
+    .js .pd-tabs { margin-bottom: 8px; padding: 3px; }
+    .pd-tabs > span { padding: 4px; font-size: 13px; }
+    .pd-tabs > span small { display: inline; margin-left: 4px; }
+    .pd-gr { flex: 1; min-height: 0; display: block; }
+    .js .pd-pane:not(.off), .pd-pane > div { height: 100%; }
+    .pd-tl { height: 100%; display: flex; flex-direction: column; }
+    .pd-sc { flex: 1; min-height: 0; height: auto; }
+    .pd-cj { height: 100%; display: flex; flex-direction: column; }
+    .pd-cb { flex: 1; min-height: 0; overflow: auto; }
+    .pd-pn { max-height: 100%; overflow: auto; }
   }
 </style>
 </head>
@@ -614,21 +634,20 @@
 
   <section class="slide slide--demo" id="s-demo">
     <h2 class="slide__heading sr-only">La demo: la caja, el WhatsApp de la clienta y el panel de la dueña</h2>
-    <p class="demo-note"><span class="slide__label">La demo</span> Elija un caso y siga los pasos. Es un prototipo de DalePagos con datos ficticios: no es el sistema instalado y no se conecta a nada.</p>
-    <p class="nojs">Su visor muestra una vista fija: el final del caso «Cliente nuevo». Para tocar la demo, abra este archivo en un navegador como Chrome o Safari, o vea el video que acompaña esta propuesta.</p>
+    <p class="demo-note"><span class="slide__label">La demo</span> Una venta en cuotas en tres pasos, de la caja al recibo. Se reproduce sola. Es un prototipo de DalePagos con datos ficticios: no es el sistema instalado y no se conecta a nada.</p>
+    <p class="nojs">Su visor muestra una vista fija: el final de la venta. Para verla en movimiento, abra este enlace en un navegador como Chrome o Safari.</p>
     <div class="demo-shell diagram-shell">
     <div class="pd" aria-label="Demo de la caja, el WhatsApp y el panel de Palacio del Blumer">
       <div class="pd-hd">
         <span class="pd-br"><span class="pd-lg">PB</span><span>Palacio del Blumer<small>Pago en cuotas propio</small></span></span>
         <span class="pd-tag">Prototipo · datos ficticios</span>
-        <div class="pd-es" role="group" aria-label="Caso"><button type="button" data-e="nueva" aria-pressed="true">Cliente nuevo</button><button type="button" data-e="nivel2" aria-pressed="false">Nivel 2</button><button type="button" data-e="vencida" aria-pressed="false">Cuota vencida</button><button type="button" data-e="cupo" aria-pressed="false">Sobre el cupo</button></div>
       </div>
       <div class="pd-bar">
         <ol class="pd-pa" aria-label="Pasos"></ol>
-        <button type="button" class="pd-rs">Empezar de nuevo</button>
+        <button type="button" class="pd-rs" aria-pressed="false" hidden>Pausar</button>
       </div>
-      <div class="pd-hi"><p data-v="hint" aria-live="polite"></p><button type="button" class="pd-nx">Siguiente paso →</button></div>
-      <div class="pd-tabs" role="tablist" aria-label="Vista"><button type="button" role="tab" data-t="caja" aria-selected="true">Caja<small>cajera</small></button><button type="button" role="tab" data-t="tel" aria-selected="false">WhatsApp<small>clienta</small></button><button type="button" role="tab" data-t="panel" aria-selected="false">Panel<small>dueña</small></button></div>
+      <div class="pd-hi"><p data-v="hint"></p><i class="pd-tm"></i></div>
+      <div class="pd-tabs" aria-hidden="true"><span data-t="caja" class="on">Caja<small>cajera</small></span><span data-t="tel">WhatsApp<small>clienta</small></span><span data-t="panel">Panel<small>dueña</small></span></div>
       <!-- Vista fija para visores sin JavaScript: el final del caso «Cliente nuevo», copiado de lo que dibuja el script.
            El script la reemplaza al cargar; si cambia lo que dibuja, hay que volver a copiarla aquí. -->
       <div class="pd-gr">
@@ -1104,51 +1123,77 @@ Ganaste 15 puntos: 10 por pagar a tiempo y 5 por pagar antes. Tienes 15 puntos p
     rows.forEach(function (w) { h += '<li><span><small class="cf">N.º ' + w.n + '</small> ' + w.c + '</span><span class="pd-pi ' + w.t + '">' + w.s + '</span></li>'; });
     h += '</ul>' + (pago ? '<p class="pd-pg">' + pago + '</p>' : '') + '</div>'; return h;
   }
-  var PN = ['La caja aprueba', 'La clienta acepta', 'Cobra la inicial', 'Llega el aviso', 'Paga por Pago Móvil', 'Recibo y puntos'], PV = ['La caja no aprueba', 'Llega el recordatorio', 'Paga la cuota'];
-  function guia(r) {
-    var ls, i, t;
-    if (!al()) { ls = PV; i = S.r; t = ['Tiene una cuota vencida. Toque «Mandar el recordatorio» en la caja.', 'Toque «Simular el Pago Móvil» en el WhatsApp.'][S.r]; }
-    else {
-      ls = PN.slice(); if (S.p === 0 && !r.ok) ls[0] = PV[0]; i = S.p; t = [r.ok ? 'Revise el plan y toque «Enviar plan por WhatsApp» en la caja.' : (r.t === 'cupo' ? 'No entra en su cupo. Baje el monto a ' + us(r.max) + ' o menos.' : 'Suba el monto a ' + us(MIN) + ' o más.'), 'Toque «Sí, acepto» en el WhatsApp de la clienta.', 'Toque «Cobré la inicial» en la caja: la venta pasa al panel.', 'Pasan 12 días. Toque «Siguiente paso» para ver el aviso de la cuota 1.', 'Toque «Simular el Pago Móvil»: el aviso de Mercantil cruza el pago con la cuota.', 'Listo: llegó el recibo con puntos y el panel muestra el pago. Pruebe otro caso.'][S.p];
-      if (S.e === 'vencida' && S.p === 0) t = 'Ya está al día: la caja vuelve a aprobar. Toque «Enviar plan por WhatsApp».';
-    }
-    var h = ''; ls.forEach(function (l, j) { h += '<li class="' + (j < i ? 'd' : j === i ? 'c' : '') + '">' + (j + 1) + '<span> · ' + l + '</span></li>'; });
-    return { l: h, t: '<b class="pd-hl">' + ls[i] + '. </b>' + t, end: al() && S.p >= 5 };
-  }
-  /* En el teléfono se ve una vista a la vez: después de cada paso se muestra
-     la vista donde apareció lo nuevo, y un punto marca dónde toca la próxima acción. */
-  function prox() { if (!al()) return S.r === 0 ? 'caja' : 'tel'; return ['caja', 'tel', 'caja', '', 'tel', 'panel'][S.p]; }
-  function nx() {
-    MT = null; var r = ev(); if (!al()) { S.r++; S.v = 'tel'; return; }
-    if (S.p === 0) { if (r.ok) { S.p = 1; S.v = 'tel'; } else { S.m = r.t === 'cupo' ? r.max : MIN; S.v = 'caja'; } return; }
-    if (S.p < 5) { S.p++; S.v = S.p === 3 ? 'panel' : 'tel'; }
-  }
+  /* La demo se reproduce sola: una venta del caso «Cliente nuevo» en tres pasos, sin que nadie la opere.
+     Cada tiempo fija el estado del motor (p), la vista que se ve en el teléfono (v), el paso que marca (s)
+     y cuánto dura en pantalla (ms), pensado para leer el mensaje de ese momento. */
+  var PASOS = ['La caja aprueba', 'La clienta acepta y se lleva la compra', 'Paga la cuota y recibe el recibo'];
+  var T = [
+    { p: 0, v: 'caja', s: 0, ms: 6000, t: function (r) { return 'La cajera carga la venta de ' + cf(us(S.m)) + ' y la caja la aprueba: ' + cf(us(r.ini)) + ' de inicial y ' + r.Q.length + ' cuotas de ' + cf(us(r.Q[0].u)) + '.'; } },
+    { p: 1, v: 'tel', s: 1, ms: 6500, t: function (r) { return 'El plan le llega a ' + r.c.n.split(' ')[0] + ' por el WhatsApp de Palacio.'; } },
+    { p: 2, v: 'tel', s: 1, ms: 5500, t: function (r) { return r.c.n.split(' ')[0] + ' acepta con un toque y recibe las fechas de sus cuotas.'; } },
+    { p: 3, v: 'caja', s: 1, ms: 4500, t: function (r) { return 'Paga la inicial en caja y se lleva su compra.'; } },
+    { p: 4, v: 'tel', s: 2, ms: 6000, t: function (r) { return 'Dos días antes de la cuota le llega el aviso con los datos de Pago Móvil.'; } },
+    { p: 5, v: 'tel', s: 2, ms: 7500, t: function (r) { return 'Paga desde su banco y el recibo le llega solo, con sus puntos. Luego la venta empieza de nuevo.'; } }
+  ];
+  var B = 0, TM = 0, TT = 0, VIS = false, PAUSA = false;
+  var GR = R.querySelector('.pd-gr'), HI = R.querySelector('.pd-hi'), BAR = R.querySelector('.pd-tm'), PP = R.querySelector('.pd-rs'), TS = 0;
+  var CABE = matchMedia('(max-width: 700px) and (min-height: 560px)'), RMD = matchMedia('(prefers-reduced-motion: reduce)');
   function dr() {
-    var r = ev(), g = guia(r), ae = document.activeElement, fo = ae && R.contains(ae) && ae.getAttribute('data-x') === 'monto';
+    var r = ev(), b = T[B];
     R.querySelector('[data-v=caja]').innerHTML = caja(r); R.querySelector('[data-v=tel]').innerHTML = tel(r); R.querySelector('[data-v=panel]').innerHTML = panel(r);
-    R.querySelector('.pd-pa').innerHTML = g.l; R.querySelector('[data-v=hint]').innerHTML = g.t; R.querySelector('.pd-nx').disabled = g.end;
-    R.querySelectorAll('.pd-es button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-e') === S.e); });
-    var np = prox();
-    R.querySelectorAll('.pd-tabs button').forEach(function (b) { var t = b.getAttribute('data-t'); b.setAttribute('aria-selected', t === S.v); b.classList.toggle('nw', t === np && t !== S.v); });
+    var h = ''; PASOS.forEach(function (l, j) { h += '<li class="' + (j < b.s ? 'd' : j === b.s ? 'c' : '') + '">' + (j + 1) + '<span> · ' + l + '</span></li>'; });
+    R.querySelector('.pd-pa').innerHTML = h;
+    R.querySelector('[data-v=hint]').innerHTML = '<b class="pd-hl">' + PASOS[b.s] + '. </b>' + b.t(r);
+    R.querySelectorAll('.pd-tabs span').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-t') === S.v); });
     R.querySelectorAll('.pd-pane').forEach(function (p) { p.classList.toggle('off', p.getAttribute('data-p') !== S.v); });
+    // Los botones de la caja y del chat solo muestran lo que se toca; la demo avanza sola.
+    GR.querySelectorAll('button, input').forEach(function (x) { x.tabIndex = -1; });
     var ch = R.querySelector('.pd-cht'); if (ch) ch.scrollTop = ch.scrollHeight;
-    if (fo) { var ni = R.querySelector('[data-x=monto]'); if (ni && !ni.disabled) { ni.focus(); var l = ni.value.length; try { ni.setSelectionRange(l, l); } catch (x) { } } }
   }
-  function go(e) { MT = null; S = { e: e, m: E[e].m, k: E[e].k, p: 0, r: 0, v: 'caja' }; dr(); }
-  /* Solo con pestañas (teléfono): tras un paso, la pista y la vista nueva quedan arriba,
-     porque el botón tocado suele estar al final de una vista más larga que la pantalla. */
-  function arriba() { if (getComputedStyle(R.querySelector('.pd-tabs')).display !== 'none') R.querySelector('.pd-hi').scrollIntoView({ block: 'start' }); }
-  R.addEventListener('click', function (ev2) {
-    var b = ev2.target.closest('button'); if (!b || b.disabled || !R.contains(b)) return;
-    var e = b.getAttribute('data-e'), k = b.getAttribute('data-k'), a = b.getAttribute('data-a'), t = b.getAttribute('data-t');
-    if (t) { S.v = t; dr(); return; }
-    if (e) { go(e); return; } if (b.classList.contains('pd-rs')) { go(S.e); return; } if (b.classList.contains('pd-nx')) { nx(); dr(); arriba(); return; }
-    if (k) { S.k = k; dr(); return; }
-    if (a === 'rec') { S.r = 1; S.v = 'tel'; } else if (a === 'pag') { if (!al()) S.r = 2; else S.p = 5; S.v = 'tel'; } else if (a === 'env') { S.p = 1; S.v = 'tel'; } else if (a === 'si') { S.p = 2; S.v = 'tel'; } else if (a === 'ini') { S.p = 3; S.v = 'panel'; } else return; dr(); arriba();
+  function pon(i) {
+    B = i; S.p = T[i].p; S.v = T[i].v; R.classList.remove('pd-tap'); dr();
+    // Cuando la caja se desplaza por dentro, se ve lo que cambió en ese paso: al aprobar, primero la venta cargada.
+    var cb = R.querySelector('.pd-cb'); if (cb) cb.scrollTop = S.p === 0 ? 0 : cb.scrollHeight;
+  }
+  /* En el teléfono se ve una vista a la vez y cada una mide distinto. El alto se fija al del tiempo más alto
+     para que la diapositiva no cambie de tamaño mientras corre ni empuje a la siguiente. */
+  function medir() {
+    var b0 = B; GR.style.minHeight = ''; HI.style.minHeight = '';
+    var g = 0, hi = 0;
+    for (var i = 0; i < T.length; i++) { pon(i); g = Math.max(g, GR.offsetHeight); hi = Math.max(hi, HI.offsetHeight); }
+    // Si la demo cabe en la pantalla, el alto de las vistas lo da la pantalla, no el tiempo más alto.
+    if (!CABE.matches) GR.style.minHeight = g + 'px';
+    HI.style.minHeight = hi + 'px'; pon(b0);
+  }
+  function barra(ms) {
+    BAR.style.transition = 'none'; BAR.style.width = '0';
+    if (!ms) return;
+    void BAR.offsetWidth;
+    BAR.style.transition = 'width ' + ms + 'ms linear'; BAR.style.width = '100%';
+  }
+  function corre() {
+    clearTimeout(TM); clearTimeout(TT); clearTimeout(TS); R.classList.remove('pd-tap');
+    if (!VIS || PAUSA) { barra(0); return; }
+    var ms = T[B].ms; barra(ms);
+    if (S.p === 0) TS = setTimeout(function () { var cb = R.querySelector('.pd-cb'); if (cb) cb.scrollTo({ top: cb.scrollHeight, behavior: RMD.matches ? 'auto' : 'smooth' }); }, 2500);
+    // Un instante antes de avanzar, el botón de ese paso se ve presionado.
+    TT = setTimeout(function () { R.classList.add('pd-tap'); }, ms - 700);
+    TM = setTimeout(function () { pon((B + 1) % T.length); corre(); }, ms);
+  }
+  PP.hidden = false;
+  PP.addEventListener('click', function () {
+    PAUSA = !PAUSA; PP.textContent = PAUSA ? 'Seguir' : 'Pausar'; PP.setAttribute('aria-pressed', PAUSA);
+    corre();
   });
-  function mi(ev2) { var i = ev2.target; if (i.getAttribute && i.getAttribute('data-x') === 'monto') { MT = i.value; S.m = Math.max(0, parseFloat(String(i.value).replace(',', '.')) || 0); dr(); } }
-  R.addEventListener('input', mi); R.addEventListener('change', function (ev2) { mi(ev2); MT = null; });
-  dr();
+  // Corre solo mientras la demo está a la vista, y empieza desde el primer paso cada vez que se llega a ella.
+  new IntersectionObserver(function (en) {
+    var v = en[0].isIntersecting;
+    if (v && !VIS) { VIS = true; pon(0); corre(); } else if (!v && VIS) { VIS = false; corre(); }
+  }, { threshold: .3 }).observe(R);
+  var rq = 0;
+  addEventListener('resize', function () { cancelAnimationFrame(rq); rq = requestAnimationFrame(medir); });
+  if (document.fonts) document.fonts.ready.then(medir);
+  medir(); pon(0);
 })();
 
 
