@@ -193,7 +193,7 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .demo-note { margin: 0; padding-right: 120px; font-size: clamp(14px, 1.15vw, 16px); color: var(--text-dim); }
   .demo-note .slide__label { display: inline; margin-right: 10px; }
-  .demo-shell { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .demo-shell { flex: 1; min-height: 0; overflow: auto; }
   .demo-shell .pd { transform-origin: top center; }
   .nojs { padding: 10px 14px; border: 1.5px dashed var(--border-bright); border-radius: 8px; font-size: 15px; color: var(--text-dim); }
   .js .nojs { display: none; }
@@ -636,7 +636,7 @@
     <h2 class="slide__heading sr-only">La demo: la caja, el WhatsApp de la clienta y el panel de la dueña</h2>
     <p class="demo-note"><span class="slide__label">La demo</span> Una venta en cuotas en tres pasos, de la caja al recibo. Se reproduce sola. Es un prototipo de DalePagos con datos ficticios: no es el sistema instalado y no se conecta a nada.</p>
     <p class="nojs">Su visor muestra una vista fija: el final de la venta. Para verla en movimiento, abra este enlace en un navegador como Chrome o Safari.</p>
-    <div class="demo-shell diagram-shell">
+    <div class="demo-shell">
     <div class="pd" aria-label="Demo de la caja, el WhatsApp y el panel de Palacio del Blumer">
       <div class="pd-hd">
         <span class="pd-br"><span class="pd-lg">PB</span><span>Palacio del Blumer<small>Pago en cuotas propio</small></span></span>
@@ -977,6 +977,8 @@ Ganaste 15 puntos: 10 por pagar a tiempo y 5 por pagar antes. Tienes 15 puntos p
     var self = this;
     document.addEventListener('keydown', function(e) {
       if (e.target.closest('.diagram-shell,.fig-scroll,.table-scroll,.code-scroll,input,textarea,select,[contenteditable]')) return;
+      // Espacio sobre un botón con foco lo activa (Pausar en la demo); si además pasara de diapositiva, el botón no llegaría a activarse.
+      if (e.key === ' ' && e.target.closest('button')) return;
       var open = self.overlay.classList.contains('open');
       if (e.key === 'Escape' && open) { e.preventDefault(); self.closeOverlay(); return; }
       if (e.key === 'o' || e.key === 'O' || e.key === '?') { e.preventDefault(); open ? self.closeOverlay() : self.openOverlay(e.key === '?' ? 'help' : 'outline'); return; }
@@ -1245,8 +1247,6 @@ Ganaste 15 puntos: 10 por pagar a tiempo y 5 por pagar antes. Tienes 15 puntos p
     addEventListener('resize', function() { fit(true); });
     if (document.fonts) document.fonts.ready.then(function() { fit(true); });
     fit(true);
-    // Un deslizamiento dentro del chat o del panel mueve la demo, no la presentación.
-    ['touchstart', 'touchend'].forEach(function(t) { shell.addEventListener(t, function(e) { e.stopPropagation(); }, { passive: true }); });
   })();
 
   new SlideEngine();
