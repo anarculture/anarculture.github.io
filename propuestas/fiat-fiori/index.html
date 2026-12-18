@@ -109,575 +109,186 @@
   .split--top { align-items: start; }
   .split > div { display: flex; flex-direction: column; gap: clamp(12px, 2vh, 22px); min-width: 0; }
   figure { margin: 0; min-width: 0; }
+  figcaption b { color: var(--text); font-weight: 600; }
   figcaption { margin-top: clamp(8px, 1.4vh, 14px); font: 500 clamp(12px, 1.15vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); max-width: 60ch; }
-  .fig-svg { display: block; width: 100%; height: auto; max-height: 48dvh; overflow: visible; }
 
-  svg .n rect, svg .n path.sh { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.5; }
-  svg .n text { fill: var(--text); font: 500 22px var(--font-body); text-anchor: middle; dominant-baseline: middle; }
-  svg .n text.sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
-  svg .n text.dl { fill: var(--accent); font: 600 14px var(--font-mono); }
-  svg .n.key rect, svg .n.key path.sh { stroke: var(--accent); stroke-width: 3; fill: var(--accent-dim); }
-  svg .n.ghost rect { fill: none; stroke-dasharray: 7 7; }
-  svg .e { fill: none; stroke: var(--border-bright); stroke-width: 2.5; marker-end: url(#ah); }
-  svg .e.hot { stroke: var(--accent); stroke-width: 3.5; marker-end: url(#ah-hot); }
-  svg .e.dash { stroke-dasharray: 7 7; }
-  svg .el { fill: var(--text-dim); font: 500 16px var(--font-mono); paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
-  svg .el.hot { fill: var(--accent); }
-  .js .pop { opacity: 0; transform: translateY(8px); transition: opacity .45s, transform .45s; transition-delay: var(--d, 0s); }
-  .slide.visible .pop { opacity: 1; transform: none; }
+  /* 1 · portada con el problema */
+  .slide--title .slide__body { max-width: 52ch; }
 
-  /* 2 · el problema: la pregunta de un comprador y los tres datos que pide la respuesta */
-  .chat { display: grid; gap: 14px; }
-  .chat__win { padding: clamp(16px, 2.4vh, 26px); border: 1px solid var(--border-bright); border-radius: 10px; background: var(--surface); display: grid; gap: 16px; }
-  .chat__q { justify-self: end; max-width: 92%; padding: 12px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.35; min-height: 2.6em; }
-  .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--accent); }
-  .slide.visible .caret { animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .slide .caret.done { animation: none; opacity: 0; transition: opacity .3s; }
-  .is-streaming .resp__row { clip-path: inset(0 100% 0 0); }
-  .is-streaming .resp__row.is-in { clip-path: inset(0); transition: clip-path .6s cubic-bezier(.16,1,.3,1); }
-  .is-streaming .resp__row.is-in .slot { animation: stamp .45s cubic-bezier(.16,1,.3,1) .35s backwards; }
-  @keyframes stamp { from { opacity: 0; transform: scale(1.25); } }
-  .qs { list-style: none; display: grid; gap: 10px; }
-  .qs li { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; font-size: clamp(18px, 1.6vw, 21px); cursor: default; transition: background .2s; }
-  .qs li:hover, .qs li:focus-visible, .qs li.is-lit { background: var(--accent-dim); outline: none; }
-  .qn { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font: 600 14px var(--font-mono); }
-  .resp__row { display: flex; align-items: center; gap: 10px; }
-  .resp__row i { display: block; height: 12px; border-radius: 4px; background: var(--border); }
-  .slot { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1.5px dashed var(--border-bright); border-radius: 4px; font: 600 15px var(--font-mono); color: var(--text-dim); white-space: nowrap; transition: border-color .2s, background .2s, color .2s, transform .2s; }
-  .slot.is-lit { border-style: solid; border-color: var(--accent); background: var(--accent-dim); color: var(--text); transform: scale(1.06); }
+  /* 2 · las dos fases: pasos, plazo de cada uno y cierre */
+  .fases { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); }
+  .fase { display: grid; align-content: start; gap: clamp(8px, 1.4vh, 14px); padding-top: clamp(10px, 1.8vh, 18px); border-top: 2.5px solid var(--accent); }
+  .fase h3 { font: 400 clamp(24px, 2.5vw, 34px)/1.05 var(--font-display); letter-spacing: -.01em; }
+  .pasos { list-style: none; display: grid; counter-reset: paso; }
+  .pasos li { display: grid; grid-template-columns: 22px 1fr; gap: 0 8px; padding: clamp(6px, 1.1vh, 10px) 0; border-top: 1px solid var(--border); counter-increment: paso; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.25; }
+  .pasos li::before { content: counter(paso); grid-row: span 2; font: 600 13px/1.7 var(--font-mono); color: var(--accent); }
+  .pasos b { font-weight: 600; }
+  .pasos small { grid-column: 2; font: 500 clamp(12px, 1.1vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); }
+  .fase__cierre { padding: 8px 12px; border-radius: 6px; background: var(--accent-dim); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.35; }
+  .fase__cierre b { font: 600 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
 
-  /* 3 · las dos fases, cada una con sus pasos y su cierre */
-  .fases { list-style: none; display: grid; }
-  .fase { display: grid; gap: clamp(8px, 1.4vh, 14px); padding-block: clamp(12px, 2.2vh, 22px); border-top: 1px solid var(--border); }
-  .fase:last-child { border-bottom: 1px solid var(--border); }
-  .fase__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-  .fase__head b { font: 400 clamp(24px, 2.5vw, 34px)/1.05 var(--font-display); letter-spacing: -.01em; }
-  .rail { --gap: clamp(22px, 2.4vw, 32px); list-style: none; display: flex; align-items: stretch; gap: var(--gap); counter-reset: paso; }
-  .rail li { position: relative; flex: 1 1 0; min-width: 0; display: grid; align-content: center; gap: 4px; padding: clamp(10px, 1.6vh, 16px) 12px; border: 1.5px solid var(--border-bright); border-radius: 8px; background: var(--surface); font: 500 clamp(18px, 1.45vw, 20px)/1.15 var(--font-body); text-wrap: balance; counter-increment: paso; }
-  .rail li::before { content: counter(paso); font: 500 12px var(--font-mono); color: var(--text-dim); }
-  .rail li + li::after { content: ''; position: absolute; right: calc(100% + 4px); top: 50%; width: calc(var(--gap) - 8px); height: 12px; transform: translateY(-50%); background: var(--border-bright); clip-path: polygon(0 39%, calc(100% - 10px) 39%, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, calc(100% - 10px) 61%, 0 61%); }
-  .rail .rail__gate { flex: 0 0 auto; justify-items: center; gap: 12px; padding: 0 4px; border: 0; background: none; counter-increment: none; font: 600 13px var(--font-mono); color: var(--accent); }
-  .rail .rail__gate::before { content: ''; width: 24px; height: 24px; transform: rotate(45deg); border: 3px solid var(--accent); background: var(--accent-dim); }
-  .fase__cierre { font: 500 clamp(12px, 1.15vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); }
-  .fase__cierre b { color: var(--accent); font-weight: 600; }
-
-  /* 4 y 5 · una fase paso a paso */
-  .stepper .off { opacity: 0; transition: opacity .4s; }
-  .stepper [data-s] { transition: opacity .4s; }
-  .stepper rect, .stepper path.sh { transition: fill .3s, stroke .3s, stroke-width .3s; }
-  .stepper .now rect, .stepper .now path.sh { stroke: var(--accent); stroke-width: 3; fill: var(--accent-dim); }
-  .stepper svg .n text { font-size: 20px; }
-  .stepper svg .n text.sub, .stepper svg .n text.dl { font-size: 14px; }
-  .player { display: flex; align-items: center; gap: 10px; margin-top: clamp(10px, 2vh, 20px); min-height: 3.9em; }
-  .player button { min-width: 40px; height: 36px; padding: 0 12px; border: 1px solid var(--border-bright); border-radius: 4px; background: var(--bg); color: var(--text); font: 500 14px var(--font-mono); cursor: pointer; white-space: nowrap; }
-  .player button:hover { border-color: var(--accent); }
-  .player button:focus-visible, .player input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .player input { width: 120px; accent-color: var(--accent); }
-  .cap { list-style: none; flex: 1; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.3; text-wrap: pretty; }
-  .cap li b { font: 600 13px var(--font-mono); color: var(--accent); margin-right: 8px; }
-
-  /* 6 · el alcance */
-  .ones { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--border); }
-  .ones li { display: grid; align-content: start; gap: 6px; padding: clamp(16px, 3vh, 32px) clamp(12px, 2vw, 28px); }
-  .ones li + li { border-left: 1px solid var(--border); }
-  .ones li:first-child { padding-left: 0; }
-  .ones b { font: 400 clamp(84px, 12vw, 168px)/.85 var(--font-display); letter-spacing: -.03em; color: var(--accent); }
-  .ones span { font-size: clamp(18px, 1.8vw, 24px); line-height: 1.25; }
-  .ones small { font: 500 clamp(12px, 1.15vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); }
-
-  /* 7 y 14 · listas en dos paneles */
-  .items { list-style: none; display: grid; }
-  .items > li { padding: clamp(8px, 1.5vh, 14px) 0; border-top: 1px solid var(--border); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.35; color: var(--text-dim); text-wrap: pretty; }
+  /* 3, 4 y 5 · listas */
+  .items { list-style: none; columns: 2; column-gap: clamp(24px, 5vw, 80px); }
+  .items > li { break-inside: avoid; padding: clamp(7px, 1.3vh, 13px) 0; border-top: 1px solid var(--border); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.3; color: var(--text-dim); text-wrap: pretty; }
   .items b { color: var(--text); font-weight: 600; }
-  .check label { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; cursor: pointer; }
-  .check input { appearance: none; width: 24px; height: 24px; margin-top: 1px; border: 2px solid var(--border-bright); border-radius: 4px; display: grid; place-items: center; cursor: pointer; transition: background .2s, border-color .2s; }
-  .check input::after { content: ''; width: 6px; height: 12px; border: solid var(--bg); border-width: 0 3px 3px 0; transform: rotate(45deg) scale(0); margin-top: -3px; transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
-  .check input:checked { background: var(--accent); border-color: var(--accent); }
-  .check input:checked::after { transform: rotate(45deg) scale(1); }
-  .check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .items--no > li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  .items--no > li::before { content: '×'; font: 600 20px/1.2 var(--font-mono); color: var(--risk); }
+  .items--no > li > span { min-width: 0; }
+  .nota { padding: clamp(8px, 1.5vh, 14px) 14px; border: 1.5px dashed var(--border-bright); border-radius: 8px; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.35; color: var(--text-dim); max-width: 78ch; text-wrap: pretty; }
+  .nota b { color: var(--text); font-weight: 600; }
 
-  /* 8 · del punto de partida al reporte */
-  .track { --g: clamp(20px, 3vw, 44px); list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--g); }
-  .track > li { position: relative; display: grid; align-content: start; gap: 6px; padding-top: 18px; border-top: 2.5px solid var(--border-bright); }
-  .track > li::before { content: ''; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid var(--border-bright); background: var(--bg); }
-  .track > li.is-key { border-top-color: var(--accent); }
-  .track > li.is-key::before { border-color: var(--accent); background: var(--accent); }
-  .track h3 { font: 400 clamp(24px, 2.7vw, 36px)/1.05 var(--font-display); letter-spacing: -.01em; }
-  .track ul { list-style: none; display: grid; gap: 4px; margin-top: 4px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.3; }
-  .track small { font: 500 clamp(12px, 1.1vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); }
-  .back { position: relative; height: 34px; margin: clamp(14px, 2.4vh, 26px) calc((100% - 2 * var(--g, 44px)) / 3 - 48px) 0 48px; border: 2.5px dashed var(--accent); border-top: 0; border-radius: 0 0 10px 10px; }
-  .back::before { content: ''; position: absolute; left: -9.5px; top: -13px; border: 8px solid transparent; border-top: 0; border-bottom: 14px solid var(--accent); }
-  .back span { position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%); padding: 0 12px; background: var(--bg); font: 600 clamp(13px, 1.2vw, 15px) var(--font-mono); color: var(--accent); white-space: nowrap; }
-
-  /* 10 · qué cuenta como resultado */
-  .ticks { list-style: none; display: grid; gap: clamp(8px, 1.6vh, 14px); }
-  .ticks li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.35; }
-  .ticks li::before { content: ''; width: 8px; height: 16px; margin: 2px 0 0 8px; border: solid var(--accent); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-  .big { font: 400 clamp(28px, 3.6vw, 48px)/1.08 var(--font-display); letter-spacing: -.015em; text-wrap: balance; max-width: 16ch; }
-  .aside { padding-left: clamp(20px, 3vw, 44px); border-left: 1px solid var(--border-bright); }
-
-  /* 12 · lo que no usamos y lo que va en su lugar */
-  .swap { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); }
-  .swap li { display: grid; align-content: start; gap: clamp(8px, 1.6vh, 14px); padding-top: clamp(14px, 2.4vh, 22px); border-top: 1px solid var(--border-bright); }
-  .swap s { position: relative; justify-self: start; text-decoration: none; font: 400 clamp(26px, 3.3vw, 46px)/1.1 var(--font-display); letter-spacing: -.015em; }
-  .swap s::after { content: ''; position: absolute; left: -4px; right: -4px; top: 55%; height: max(2px, .065em); background: var(--risk); transform-origin: left; }
-  .js .swap s::after { transform: scaleX(0); }
-  .slide.visible .swap s::after { transform: scaleX(1); transition: transform .6s cubic-bezier(.16,1,.3,1) var(--d, 0s); }
-  .swap p { font-size: clamp(18px, 1.8vw, 24px); line-height: 1.35; max-width: 26ch; text-wrap: pretty; }
-  .swap small { font: 500 clamp(12px, 1.15vw, 14px)/1.45 var(--font-mono); color: var(--text-dim); max-width: 44ch; }
-
-  /* 13 · tiempos, a escala aproximada */
-  .plan { list-style: none; display: flex; padding-top: clamp(64px, 10vh, 84px); }
-  .plan__bar { flex: var(--w) 1 0; min-width: 0; display: grid; align-content: start; gap: 3px; padding-right: 10px; }
-  .plan__bar i { display: block; height: 24px; margin-bottom: 10px; border: 1.5px solid var(--accent); border-radius: 4px; background: var(--accent-dim); }
-  .plan__bar.f2 i { background: repeating-linear-gradient(-45deg, var(--accent-dim) 0 5px, transparent 5px 10px); }
-  .plan__bar b { font: 500 clamp(18px, 1.5vw, 20px)/1.2 var(--font-body); text-wrap: balance; }
-  .plan__bar .dur { font: 400 clamp(24px, 2.6vw, 34px)/1.05 var(--font-display); color: var(--accent); }
-  .plan small { font: 500 clamp(12px, 1.1vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); }
-  .plan__hito { flex: 0 0 0; position: relative; }
-  .plan__hito::before { content: ''; position: absolute; top: 3px; left: -14px; width: 16px; height: 16px; transform: rotate(45deg); border: 3px solid var(--accent); background: var(--bg); z-index: 1; }
-  .plan__hito::after { content: ''; position: absolute; left: -6px; bottom: 100%; width: 1.5px; height: 8px; background: var(--accent); }
-  .plan__hito span { position: absolute; bottom: calc(100% + 12px); left: -5px; transform: translateX(-50%); display: grid; gap: 2px; width: max-content; max-width: 300px; text-align: center; }
-  .plan__hito:last-child span { left: auto; right: 0; transform: none; text-align: right; }
-  .plan__hito b { font: 600 clamp(18px, 1.5vw, 20px)/1.2 var(--font-body); }
-  .dim { display: flex; align-items: center; gap: 14px; margin-top: clamp(14px, 2.4vh, 24px); padding-right: 10px; font: 600 clamp(13px, 1.2vw, 15px) var(--font-mono); color: var(--text-dim); white-space: nowrap; }
-  .dim::before, .dim::after { content: ''; flex: 1; height: 12px; background: linear-gradient(var(--border-bright), var(--border-bright)) center / 100% 1.5px no-repeat; }
-  .dim::before { border-left: 1.5px solid var(--border-bright); }
-  .dim::after { border-right: 1.5px solid var(--border-bright); }
-
-  /* 15 y 16 · inversión */
-  .price { font: 400 clamp(104px, 19vw, 264px)/.82 var(--font-display); letter-spacing: -.04em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* 6 · inversión */
+  .inv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 5vw, 80px); align-items: center; }
+  .inv > div { display: grid; gap: clamp(10px, 1.8vh, 18px); min-width: 0; }
+  .price { font: 400 clamp(96px, 15vw, 216px)/.82 var(--font-display); letter-spacing: -.04em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .price small { font: 500 .13em var(--font-mono); letter-spacing: .04em; color: var(--text-dim); vertical-align: 3.9em; margin-right: .6em; }
-  .pays { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr) minmax(0, 1fr) minmax(0, .72fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
-  .pago { display: grid; align-content: start; gap: clamp(6px, 1.2vh, 12px); padding: clamp(14px, 2.6vh, 24px) 16px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--surface); }
-  .pago .tag { color: var(--text); min-height: 2.7em; }
-  .pago b { font: 400 clamp(44px, 5.6vw, 80px)/.95 var(--font-display); letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pago b small { font: 500 .24em var(--font-mono); letter-spacing: .04em; color: var(--text-dim); vertical-align: 1.9em; margin-right: .4em; }
-  .pago > span:last-child { font-size: clamp(18px, 1.4vw, 19px); line-height: 1.3; color: var(--text-dim); }
-  .tramo { display: grid; align-content: start; padding-top: clamp(40px, 8.4vh, 78px); gap: 8px; font-size: clamp(18px, 1.3vw, 18px); line-height: 1.3; color: var(--text-dim); text-wrap: pretty; }
-  .tramo::before { content: ''; height: 12px; background: var(--border-bright); clip-path: polygon(0 39%, calc(100% - 10px) 39%, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, calc(100% - 10px) 61%, 0 61%); }
-  .tramo .tag { color: var(--accent); font-weight: 600; }
-  .mens { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: baseline; padding: clamp(10px, 1.8vh, 16px) 16px; border: 1.5px dashed var(--border-bright); border-radius: 8px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.35; color: var(--text-dim); }
+  .pays { list-style: none; display: grid; }
+  .pays li { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: baseline; padding: clamp(8px, 1.5vh, 14px) 0; border-top: 1px solid var(--border); }
+  .pays li:last-child { border-bottom: 1px solid var(--border); }
+  .pays b { grid-row: span 2; font: 400 clamp(32px, 3.4vw, 46px)/1 var(--font-display); letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pays b small { font: 500 12px var(--font-mono); letter-spacing: .04em; color: var(--text-dim); vertical-align: 1.2em; margin-right: 5px; }
+  .pays strong { font-weight: 600; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.25; }
+  .pays span { grid-column: 2; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.3; color: var(--text-dim); }
 
   @media (max-height: 700px) {
-    .slide { gap: 14px; }
-    .slide__heading { font-size: clamp(28px, 3.6vw, 44px); }
-    .fig-svg { max-height: 42dvh; }
-    .ones b { font-size: clamp(72px, 9vw, 120px); }
-    .price { font-size: clamp(96px, 15vw, 200px); }
-    .plan { padding-top: 62px; }
+    .slide { gap: 12px; }
+    .slide__hero { font-size: clamp(48px, 7vw, 88px); }
+    .slide__heading { font-size: clamp(28px, 3.4vw, 42px); }
+    .price { font-size: clamp(88px, 12vw, 160px); }
   }
-  @media (max-height: 600px) {
-    .slide { padding: 24px clamp(24px, 6vw, 64px); gap: 10px; }
+  @media (max-height: 620px) {
+    .slide { padding: 24px clamp(24px, 6vw, 64px); gap: 8px; }
+    .slide__hero { font-size: clamp(44px, 6vw, 72px); }
+    .slide__heading { font-size: clamp(26px, 3vw, 36px); }
     .slide__body { font-size: 18px; }
-    figcaption { margin-top: 6px; }
-    .fase { padding-block: 10px; }
-    .items > li { padding-block: 6px; }
-    .player { margin-top: 6px; }
-    .ones li { padding-block: 12px; }
-    .ones b { font-size: 84px; }
-    .price { font-size: 150px; }
-    .pago { padding-block: 10px; }
-    .pago b { font-size: 48px; }
+    .fase { gap: 6px; padding-top: 8px; }
+    .fase h3 { font-size: 24px; }
+    .pasos li, .items > li { padding-block: 4px; font-size: 17px; }
+    .pays li { padding-block: 5px; }
+    .nota { padding-block: 6px; }
   }
   @media (max-height: 500px) { .deck-dots { display: none; } }
   @media (max-width: 900px) {
-    .split, .split--even, .split--flip { grid-template-columns: 1fr; }
-    .aside { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid var(--border-bright); }
+    .items { columns: 1; }
+    .inv { grid-template-columns: 1fr; }
   }
   /* teléfono: lámina a lámina; la que no entra crece y se desplaza por dentro */
   @media (max-width: 700px), (max-height: 480px) {
-    .slide { height: auto; min-height: 100dvh; overflow: visible; scroll-snap-stop: always; padding: 24px; gap: 14px; }
-    .slide__heading { font-size: 28px; }
+    .slide { height: auto; min-height: 100dvh; overflow: visible; scroll-snap-stop: always; padding: 24px 20px; gap: 12px; }
+    .slide__hero { font-size: 52px; }
+    .slide__heading { font-size: 27px; }
     .slide__body { font-size: 18px; }
-    figcaption { font-size: 12px; }
-    #s-problema figcaption { display: none; }
-    .qs { gap: 4px; }
-    .qs li { padding: 2px 10px; }
-    .chat__win { padding: 12px; gap: 10px; }
-    .fase { padding-block: 14px; }
-    .fase__head b { font-size: 26px; }
-    .rail { display: grid; grid-template-columns: 1fr; gap: 6px; }
-    .rail li { grid-template-columns: auto 1fr; align-items: baseline; gap: 10px; padding: 8px 12px; }
-    .rail li + li::after, .rail .rail__gate { display: none; }
-    .stepper .fig-svg, .stepper figcaption, .player button, .player input { display: none; }
-    .player { display: block; margin-top: 0; min-height: 0; }
-    .cap li { display: block; margin-bottom: 14px; }
-    .cap li b { display: block; margin-bottom: 2px; }
-    .cap li b::after { content: ' · ' attr(data-n); }
-    .ones { grid-template-columns: 1fr; }
-    .ones li { grid-template-columns: 64px 1fr; align-items: center; gap: 0 12px; padding: 12px 0; }
-    .ones li + li { border-left: 0; border-top: 1px solid var(--border); }
-    .ones b { grid-row: span 2; font-size: 84px; line-height: .8; }
-    .items > li { padding-block: 8px; }
-    .track { grid-template-columns: 1fr; gap: 18px; }
-    .track h3 { font-size: 26px; }
-    .back { height: auto; margin: 16px 0 0; border: 0; }
-    .back::before { display: none; }
-    .back span { position: static; transform: none; padding: 0; white-space: normal; }
-    .back span::before { content: '↑ '; }
-    .big { font-size: 30px; }
-    .swap { grid-template-columns: 1fr; gap: 20px; }
-    .swap s { font-size: 30px; }
-    .plan { flex-direction: column; gap: 12px; padding-top: 0; }
-    .plan__bar { padding: 10px 0 0 14px; border-top: 1px solid var(--border); border-left: 6px solid var(--accent); }
-    .plan__bar i { display: none; }
-    .plan__bar .dur { font-size: 26px; }
-    .plan__hito { flex: none; padding: 10px 0 0 34px; border-top: 1px solid var(--border); }
-    .plan__hito::before { top: 14px; left: 4px; width: 12px; height: 12px; }
-    .plan__hito::after { display: none; }
-    .plan__hito span, .plan__hito:last-child span { position: static; transform: none; width: auto; max-width: none; text-align: left; }
-    .dim { white-space: normal; padding-right: 0; }
-    .dim::before, .dim::after { display: none; }
-    .price { font-size: 104px; }
-    .pays { grid-template-columns: 1fr; }
-    .pago b { font-size: 56px; }
-    .tramo { padding: 4px 0 4px 14px; border-left: 2.5px solid var(--border-bright); }
-    .tramo::before { display: none; }
-    .mens { grid-template-columns: 1fr; }
+    .fases { grid-template-columns: 1fr; gap: 16px; }
+    .fase { gap: 6px; padding-top: 8px; }
+    .fase h3 { font-size: 24px; }
+    .pasos li { padding-block: 5px; }
+    .items > li { padding-block: 7px; }
+    .price { font-size: 96px; }
     .slide[data-slide-check] { outline: 0; }
     .slide[data-slide-check]::after { display: none; }
     .deck-dots, .deck-counter, .deck-hints { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .slide.visible .caret { animation: none; }
-    .js .pop { opacity: 1; transform: none; transition: none; }
-    .js .swap s::after { transform: scaleX(1); transition: none; }
-  }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--border-bright)"/></marker>
-    <marker id="ah-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--accent)"/></marker>
-  </defs>
-</svg>
 <div class="deck">
 
   <section class="slide slide--title">
     <p class="slide__label reveal">Propuesta de Postropicalia · Diciembre de 2026</p>
     <h1 class="slide__hero reveal">Cartera en cuotas en un solo lugar</h1>
+    <p class="slide__body reveal">Fiori ya financia en cuotas las ventas del concesionario. Hoy <b>no está en un solo lugar</b> quién está al día, qué cuotas vencen esta semana ni a qué cuota corresponde cada pago.</p>
     <p class="slide__meta reveal"><span>Fiat Fiori</span><span>Financiadora del concesionario</span></p>
   </section>
 
-  <section class="slide" id="s-problema">
-    <div class="split">
-      <div>
-        <p class="slide__label reveal">El problema</p>
-        <h2 class="slide__heading reveal">Fiori ya financia en cuotas las ventas del concesionario</h2>
-        <p class="slide__body reveal">Quiere <b>centralizar y ordenar</b> esa cartera. Hoy no está en un solo lugar:</p>
-        <ol class="qs reveal">
-          <li tabindex="0" data-q="1"><span class="qn">1</span>¿Quién está al día?</li>
-          <li tabindex="0" data-q="2"><span class="qn">2</span>¿Qué cuotas vencen esta semana?</li>
-          <li tabindex="0" data-q="3"><span class="qn">3</span>¿A qué cuota corresponde cada pago?</li>
-        </ol>
-      </div>
-      <figure class="chat reveal">
-        <div class="chat__win" aria-label="Mensaje de un comprador y la respuesta, que necesita tres datos">
-          <p class="chat__q"><span class="typed">«Ya pagué mi cuota, ¿me confirma?»</span><span class="caret" aria-hidden="true"></span></p>
-          <div class="resp__row"><i style="width:66%"></i></div>
-          <div class="resp__row"><i style="width:18%"></i><span class="slot" data-q="1">1 · ¿al día?</span><i style="flex:1"></i></div>
-          <div class="resp__row"><span class="slot" data-q="2">2 · ¿qué cuota?</span><i style="width:40%"></i></div>
-          <div class="resp__row"><i style="width:26%"></i><span class="slot" data-q="3">3 · ¿qué pago?</span></div>
-        </div>
-        <figcaption>Para responderle a un comprador hacen falta estos tres datos. Al pasar el cursor por una pregunta se marca su lugar en la respuesta.</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="slide">
-    <p class="slide__label reveal">Lo que proponemos</p>
-    <h2 class="slide__heading slide__heading--wide reveal">Ordenar la cartera, avisar cada cuota y cruzar cada pago, en dos fases</h2>
+    <p class="slide__label reveal">Lo que proponemos · 2 fases</p>
+    <h2 class="slide__heading slide__heading--wide reveal">Ordenar la cartera, avisar cada cuota y cruzar cada pago</h2>
     <figure class="reveal">
       <ol class="fases">
         <li class="fase">
-          <div class="fase__head"><span class="tag">Fase 1</span><b>Implementación</b></div>
-          <ol class="rail" aria-label="Pasos de la fase 1">
-            <li>Diagnóstico</li><li>Configuración</li><li>Carga de la cartera</li><li>Cobro por WhatsApp</li>
-            <li class="rail__gate">cierre</li>
+          <span class="tag">Fase 1 · Implementación</span>
+          <h3>El sistema queda funcionando con su cartera</h3>
+          <ol class="pasos">
+            <li><b>Diagnóstico</b><small>1 semana desde la firma</small></li>
+            <li><b>Configuración y carga de la cartera</b><small>2 a 3 semanas tras recibir los datos</small></li>
+            <li><b>Cobro por WhatsApp</b><small>primeros avisos al aprobar los saldos, con la línea aprobada por Meta</small></li>
           </ol>
-          <p class="fase__cierre"><b>Cierre:</b> Fiori aprueba los saldos cargados y sale el primer aviso por su línea de WhatsApp.</p>
+          <p class="fase__cierre"><b>Cierre</b>Fiori aprueba los saldos cargados y sale el primer aviso por su línea de WhatsApp.</p>
         </li>
         <li class="fase">
-          <div class="fase__head"><span class="tag">Fase 2</span><b>Acompañamiento y traspaso</b></div>
-          <ol class="rail" aria-label="Pasos de la fase 2">
-            <li>Acompañamiento</li><li>Capacitación</li><li>Plan de mantenimiento</li><li>Traspaso</li>
-            <li class="rail__gate">cierre</li>
+          <span class="tag">Fase 2 · Acompañamiento y traspaso</span>
+          <h3>En un mes, su equipo queda a cargo</h3>
+          <ol class="pasos">
+            <li><b>Acompañamiento y capacitación</b><small>1 mes desde los primeros avisos</small></li>
+            <li><b>Plan de mantenimiento</b><small>por escrito, definido con Fiori</small></li>
+            <li><b>Traspaso al equipo de Fiori</b><small>al cierre del acompañamiento</small></li>
           </ol>
-          <p class="fase__cierre"><b>Cierre:</b> el equipo de Fiori lleva el sistema por su cuenta y tiene el plan de mantenimiento definido.</p>
+          <p class="fase__cierre"><b>Cierre</b>El equipo de Fiori lleva el sistema por su cuenta y tiene el plan de mantenimiento definido.</p>
         </li>
       </ol>
-      <figcaption>La fase 1 deja el sistema funcionando con la cartera de Fiori. En la fase 2, de un mes, su equipo queda a cargo.</figcaption>
+      <figcaption><b>De la firma al traspaso, unos dos meses.</b> Depende de los datos de la cartera, del alta de la línea en Meta y de que Fiori apruebe saldos y textos.</figcaption>
     </figure>
   </section>
 
   <section class="slide">
-    <p class="slide__label reveal">Lo que proponemos · Fase 1 · Implementación</p>
-    <h2 class="slide__heading slide__heading--wide reveal">El sistema queda funcionando con la cartera de Fiori</h2>
-    <figure class="stepper reveal">
-      <svg class="fig-svg" viewBox="0 0 1290 222" role="img" aria-label="Cuatro pasos de la fase 1 en orden, cada uno con lo que deja, y su cierre: diagnóstico, configuración, carga de la cartera y cobro por WhatsApp">
-        <path class="e" data-s="2" d="M255 110H293"/>
-        <path class="e" data-s="3" d="M540 110H578"/>
-        <path class="e" data-s="4" d="M825 110H863"/>
-        <path class="e hot" data-s="5" d="M1110 110H1158"/>
-        <g class="n" data-s="1"><rect x="10" y="50" width="245" height="120" rx="10"/><text class="sub" x="132" y="76">PASO 1</text><text x="132" y="108">Diagnóstico</text><text class="dl" x="132" y="144">punto de partida</text></g>
-        <g class="n" data-s="2"><rect x="295" y="50" width="245" height="120" rx="10"/><text class="sub" x="417" y="76">PASO 2</text><text x="417" y="108">Configuración</text><text class="dl" x="417" y="144">planes y reglas</text></g>
-        <g class="n" data-s="3"><rect x="580" y="50" width="245" height="120" rx="10"/><text class="sub" x="702" y="76">PASO 3</text><text x="702" y="108">Carga de la cartera</text><text class="dl" x="702" y="144">saldos aprobados</text></g>
-        <g class="n" data-s="4"><rect x="865" y="50" width="245" height="120" rx="10"/><text class="sub" x="987" y="76">PASO 4</text><text x="987" y="108">Cobro por WhatsApp</text><text class="dl" x="987" y="144">avisos y recibos</text></g>
-        <g class="n key" data-s="5"><path class="sh" d="M1220 50L1280 110L1220 170L1160 110Z"/><text x="1220" y="110">Cierre</text><text class="dl" x="1220" y="200">primer aviso</text></g>
-      </svg>
-      <div class="player">
-        <button type="button" data-go="-1" aria-label="Paso anterior">←</button>
-        <button type="button" data-play>▶ Ver paso a paso</button>
-        <input type="range" min="1" max="5" value="5" aria-label="Paso">
-        <button type="button" data-go="1" aria-label="Paso siguiente">→</button>
-        <ol class="cap" aria-live="polite">
-          <li><b data-n="Diagnóstico">1/5</b>Revisamos con Fiori cómo vende hoy en cuotas: sus planes, la inicial, los plazos, los atrasos y dónde lleva cada venta y cada pago.</li>
-          <li><b data-n="Configuración">2/5</b>Cargamos en DalePagos, nuestro motor de venta en cuotas, los planes, las reglas y la política de atrasos de Fiori, con su marca.</li>
-          <li><b data-n="Carga de la cartera">3/5</b>Pasamos las ventas en curso con sus cuotas pendientes. Fiori revisa y aprueba cada saldo antes de que salga el primer aviso.</li>
-          <li><b data-n="Cobro por WhatsApp">4/5</b>Cada venta nueva entra con su plan y el comprador lo acepta con un «Sí». Los avisos antes de cada vencimiento, los recordatorios y los recibos salen desde una línea de Fiori.</li>
-          <li><b data-n="Cierre">5/5</b>La fase 1 se cierra cuando Fiori aprueba los saldos cargados y sale el primer aviso por su línea de WhatsApp.</li>
-        </ol>
-      </div>
-      <figcaption>En verde, lo que deja cada paso.</figcaption>
-    </figure>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Lo que proponemos · Fase 2 · Acompañamiento y traspaso</p>
-    <h2 class="slide__heading slide__heading--wide reveal">En un mes, el equipo de Fiori queda a cargo del sistema</h2>
-    <figure class="stepper reveal">
-      <svg class="fig-svg" viewBox="0 0 1290 222" role="img" aria-label="Cuatro pasos de la fase 2 en orden, cada uno con lo que deja, y su cierre: acompañamiento, capacitación, plan de mantenimiento y traspaso">
-        <path class="e" data-s="2" d="M255 110H293"/>
-        <path class="e" data-s="3" d="M540 110H578"/>
-        <path class="e" data-s="4" d="M825 110H863"/>
-        <path class="e hot" data-s="5" d="M1110 110H1158"/>
-        <g class="n" data-s="1"><rect x="10" y="50" width="245" height="120" rx="10"/><text class="sub" x="132" y="76">PASO 1</text><text x="132" y="108">Acompañamiento</text><text class="dl" x="132" y="144">ajustes a reglas y avisos</text></g>
-        <g class="n" data-s="2"><rect x="295" y="50" width="245" height="120" rx="10"/><text class="sub" x="417" y="76">PASO 2</text><text x="417" y="108">Capacitación</text><text class="dl" x="417" y="144">guías y práctica</text></g>
-        <g class="n" data-s="3"><rect x="580" y="50" width="245" height="120" rx="10"/><text class="sub" x="702" y="76">PASO 3</text><text x="702" y="108">Plan de mantenimiento</text><text class="dl" x="702" y="144">por escrito</text></g>
-        <g class="n" data-s="4"><rect x="865" y="50" width="245" height="120" rx="10"/><text class="sub" x="987" y="76">PASO 4</text><text x="987" y="108">Traspaso</text><text class="dl" x="987" y="144">reporte de la cartera</text></g>
-        <g class="n key" data-s="5"><path class="sh" d="M1220 50L1280 110L1220 170L1160 110Z"/><text x="1220" y="110">Cierre</text><text class="dl" x="1220" y="200">equipo a cargo</text></g>
-      </svg>
-      <div class="player">
-        <button type="button" data-go="-1" aria-label="Paso anterior">←</button>
-        <button type="button" data-play>▶ Ver paso a paso</button>
-        <input type="range" min="1" max="5" value="5" aria-label="Paso">
-        <button type="button" data-go="1" aria-label="Paso siguiente">→</button>
-        <ol class="cap" aria-live="polite">
-          <li><b data-n="Acompañamiento">1/5</b>Durante un mes acompañamos al equipo de Fiori en el uso diario y ajustamos sus reglas y sus avisos según lo que muestre la cartera.</li>
-          <li><b data-n="Capacitación">2/5</b>Guías y práctica para quienes registran ventas y administran la cartera.</li>
-          <li><b data-n="Plan de mantenimiento">3/5</b>Definimos con Fiori, por escrito, qué mantiene su equipo, qué mantiene Postropicalia y cómo se atiende una falla.</li>
-          <li><b data-n="Traspaso">4/5</b>El equipo de Fiori queda a cargo del sistema y recibe un reporte de la cartera comparada con el punto de partida.</li>
-          <li><b data-n="Cierre">5/5</b>La fase 2 se cierra cuando el equipo de Fiori lleva el sistema por su cuenta y tiene el plan de mantenimiento definido.</li>
-        </ol>
-      </div>
-      <figcaption>En verde, lo que deja cada paso.</figcaption>
-    </figure>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Lo que proponemos · Alcance</p>
-    <h2 class="slide__heading slide__heading--wide reveal">El alcance cubre una cartera, una línea y un banco</h2>
-    <ul class="ones reveal">
-      <li><b>1</b><span>cartera</span><small>la cartera en cuotas de Fiori</small></li>
-      <li><b>1</b><span>línea de WhatsApp</span><small>a nombre de Fiori</small></li>
-      <li><b>1</b><span>banco</span><small>donde Fiori recibe las cuotas</small></li>
+    <p class="slide__label reveal">Qué recibe Fiori</p>
+    <h2 class="slide__heading slide__heading--wide reveal">El sistema con su marca y su equipo preparado para llevarlo</h2>
+    <ul class="items reveal">
+      <li><b>DalePagos, nuestro motor de venta en cuotas</b>, con la marca, los planes, las reglas y la política de atrasos de Fiori.</li>
+      <li><b>Su cartera actual</b>, cargada y conciliada, con los saldos aprobados por Fiori.</li>
+      <li><b>Una línea de WhatsApp a nombre de Fiori</b>: planes, avisos, recordatorios y recibos.</li>
+      <li><b>Un panel</b>, en escritorio o teléfono. Cada semana muestra la cartera vigente, lo que vence, el atraso y los pagos que no cuadran con ninguna cuota.</li>
+      <li><b>Capacitación con guías</b> para quienes registran ventas y administran la cartera.</li>
+      <li><b>Un mes de acompañamiento</b>, con un reporte que compara la cartera con el punto de partida.</li>
+      <li><b>Un plan de mantenimiento por escrito</b>, para que su equipo siga con el sistema.</li>
     </ul>
-    <p class="slide__body reveal" style="max-width:60ch">Conectar otros sistemas de Fiori o agregar funciones nuevas se cotiza aparte, antes de hacerlo.</p>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Qué recibe el cliente</p>
-    <h2 class="slide__heading slide__heading--wide reveal">El sistema con su marca y un equipo preparado para llevarlo</h2>
-    <div class="split split--even split--top reveal">
-      <div>
-        <span class="tag">El sistema</span>
-        <ul class="items">
-          <li><b>El motor de venta en cuotas</b>, configurado con la marca, los planes, las reglas y la política de atrasos de Fiori.</li>
-          <li><b>Su cartera actual</b>, cargada y conciliada, con los saldos aprobados por Fiori.</li>
-          <li><b>Una línea de WhatsApp a nombre de Fiori</b>, con los planes, los avisos, los recordatorios y los recibos.</li>
-          <li><b>Un panel con la marca de Fiori</b>, en escritorio o teléfono: ventas en cuotas, cobranza, pagos y configuración.</li>
-        </ul>
-      </div>
-      <div>
-        <span class="tag">Para su equipo</span>
-        <ul class="items">
-          <li><b>Capacitación con guías</b> para quienes registran ventas y administran la cartera.</li>
-          <li><b>Un mes de acompañamiento</b>, con un reporte de la cartera al cierre.</li>
-          <li><b>Un plan de mantenimiento por escrito</b>, para que su equipo siga con el sistema.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Cómo medimos</p>
-    <h2 class="slide__heading slide__heading--wide reveal">El reporte de cierre se compara con el punto de partida</h2>
-    <figure class="reveal">
-      <ol class="track">
-        <li>
-          <span class="tag">En el diagnóstico</span>
-          <h3>Punto de partida</h3>
-          <ul><li>Ventas en curso</li><li>Cuánto queda por cobrar</li><li>Cuánto está atrasado</li></ul>
-          <small>según los registros de Fiori</small>
-        </li>
-        <li>
-          <span class="tag">Cada semana</span>
-          <h3>El panel</h3>
-          <ul><li>Cartera vigente</li><li>Lo que vence</li><li>Atraso por tramo</li><li>Pagos que no cuadran con ninguna cuota</li></ul>
-        </li>
-        <li class="is-key">
-          <span class="tag">Al cierre del acompañamiento</span>
-          <h3>El reporte</h3>
-          <ul><li>Atraso</li><li>Porcentaje de cuotas pagadas a tiempo</li></ul>
-        </li>
-      </ol>
-      <div class="back"><span>se compara con el punto de partida</span></div>
-    </figure>
-  </section>
-
-  <section class="slide">
-    <div class="split split--flip">
-      <figure class="reveal">
-        <svg class="fig-svg" viewBox="0 0 440 330" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Cada pago que entra a la cuenta de Fiori se cruza con su cuota; si no cuadra, pasa a una lista para revisar">
-          <path class="e hot" d="M150 70H288"/>
-          <text class="el hot" x="220" y="52" text-anchor="middle">se cruza</text>
-          <path class="e dash" d="M220 76V218"/>
-          <text class="el" x="234" y="152" text-anchor="start">si no cuadra</text>
-          <g class="n"><rect x="5" y="10" width="145" height="120" rx="10"/><text x="77" y="58">Pago</text><text class="sub" x="77" y="92">a Fiori</text></g>
-          <g class="n key"><rect x="290" y="10" width="145" height="120" rx="10"/><text x="362" y="58">Cuota</text><text class="sub" x="362" y="92">de su venta</text></g>
-          <g class="n ghost"><rect x="130" y="220" width="180" height="100" rx="10"/><text x="220" y="260">Lista</text><text class="sub" x="220" y="290">para revisar</text></g>
-        </svg>
-      </figure>
-      <div>
-        <p class="slide__label reveal">Cómo medimos</p>
-        <h2 class="slide__heading reveal">Cada pago que entra se cruza con su cuota</h2>
-        <p class="slide__body reveal">Lo que no cuadra queda en una <b>lista para revisar</b>. Toda corrección de saldo queda <b>registrada con su autor</b>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="split split--even">
-      <div>
-        <p class="slide__label reveal">Qué cuenta como resultado</p>
-        <h2 class="slide__heading reveal">El trabajo se cumple con la entrega descrita</h2>
-        <ul class="ticks reveal">
-          <li>La cartera cargada, con los saldos aprobados por Fiori.</li>
-          <li>Los avisos saliendo por WhatsApp.</li>
-          <li>El equipo de Fiori a cargo del sistema, con su plan de mantenimiento.</li>
-        </ul>
-      </div>
-      <div class="aside reveal">
-        <p class="big">El atraso depende de cada comprador</p>
-        <p class="slide__body">El sistema avisa, recuerda y concilia, pero <b>no garantiza que paguen</b>. Si el reporte muestra que el atraso no baja, propone ajustes a las reglas y a los avisos.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="split">
-      <div>
-        <p class="slide__label reveal">Qué no ofrecemos</p>
-        <h2 class="slide__heading reveal">No prestamos ni tocamos el dinero</h2>
-        <p class="slide__body reveal">Fiori financia con su capital y <b>cada cuota va del comprador a la cuenta de Fiori</b>.</p>
-      </div>
-      <figure class="reveal">
-        <svg class="fig-svg" viewBox="0 0 440 300" preserveAspectRatio="xMinYMid meet" role="img" aria-label="La cuota va del comprador a la cuenta de Fiori; Postropicalia queda fuera de ese camino">
-          <path class="e hot" d="M120 102V196"/>
-          <text class="el hot" x="134" y="152" text-anchor="start">cada cuota</text>
-          <g class="n"><rect x="10" y="10" width="220" height="90" rx="10"/><text x="120" y="56">Comprador</text></g>
-          <g class="n key"><rect x="10" y="198" width="220" height="92" rx="10"/><text x="120" y="232">Fiori</text><text class="sub" x="120" y="264">su cuenta</text></g>
-          <g class="n ghost"><rect x="262" y="104" width="170" height="92" rx="10"/><text x="347" y="138">Postropicalia</text><text class="sub" x="347" y="170">no recibe pagos</text></g>
-        </svg>
-        <figcaption>El dinero va directo del comprador a Fiori. Postropicalia cobra aparte su precio fijo.</figcaption>
-      </figure>
-    </div>
   </section>
 
   <section class="slide">
     <p class="slide__label reveal">Qué no ofrecemos</p>
-    <h2 class="slide__heading slide__heading--wide reveal">Sin débito automático ni mensajes de cobranza de deudas</h2>
-    <ul class="swap reveal">
-      <li>
-        <s style="--d:.4s">Débito automático</s>
-        <span class="tag">En su lugar</span>
-        <p>El comprador aprueba cada pago.</p>
-      </li>
-      <li>
-        <s style="--d:.7s">Cobranza de deudas</s>
-        <span class="tag">En su lugar</span>
-        <p>Los mensajes son avisos y recibos de cuotas de una compra.</p>
-        <small>La política de WhatsApp restringe el lenguaje de cobranza de deudas y puede cerrar la línea que lo use.</small>
-      </li>
+    <h2 class="slide__heading slide__heading--wide reveal">No prestamos ni tocamos el dinero</h2>
+    <ul class="items items--no reveal">
+      <li><span><b>No prestamos.</b> Fiori financia con su capital y cada cuota va del comprador a la cuenta de Fiori.</span></li>
+      <li><span><b>Sin débito automático.</b> El comprador aprueba cada pago.</span></li>
+      <li><span><b>Sin cobranza de deudas.</b> Los mensajes son avisos y recibos de cuotas de una compra. La política de WhatsApp restringe ese lenguaje y puede cerrar la línea que lo use.</span></li>
+      <li><span><b>Sin garantía de pago.</b> El sistema avisa, recuerda y concilia; el atraso depende de cada comprador. Si no baja, el reporte propone ajustes.</span></li>
     </ul>
+    <p class="nota reveal"><b>Alcance:</b> una cartera, una línea de WhatsApp y el banco donde Fiori recibe las cuotas. Conectar otros sistemas o agregar funciones se cotiza aparte, antes de hacerlo.</p>
   </section>
 
   <section class="slide">
-    <p class="slide__label reveal">Tiempos</p>
-    <h2 class="slide__heading slide__heading--wide reveal">De la firma al traspaso son unos dos meses</h2>
-    <figure class="reveal">
-      <ol class="plan" aria-label="Etapas y duración estimada, a escala aproximada">
-        <li class="plan__bar" style="--w:1"><i></i><span class="tag">Fase 1</span><b>Diagnóstico</b><span class="dur">1 semana</span><small>desde la firma</small></li>
-        <li class="plan__bar" style="--w:2.5"><i></i><span class="tag">Fase 1</span><b>Configuración y carga de la cartera</b><span class="dur">2 a 3 semanas</span><small>tras recibir los datos de la cartera</small></li>
-        <li class="plan__hito"><span><b>Primeros avisos por WhatsApp</b><small>al aprobar los saldos, con la línea aprobada por Meta</small></span></li>
-        <li class="plan__bar f2" style="--w:4.3"><i></i><span class="tag">Fase 2</span><b>Acompañamiento</b><span class="dur">1 mes</span><small>desde los primeros avisos</small></li>
-        <li class="plan__hito"><span><b>Traspaso al equipo de Fiori</b><small>al cierre del acompañamiento</small></span></li>
-      </ol>
-      <p class="dim">de la firma al traspaso · unos dos meses</p>
-      <figcaption>Duraciones estimadas. Dependen de los datos de la cartera, del alta de la línea en Meta y de la disponibilidad de Fiori para aprobar saldos y textos.</figcaption>
-    </figure>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Qué necesitamos del cliente</p>
+    <p class="slide__label reveal">Qué necesitamos de Fiori</p>
     <h2 class="slide__heading slide__heading--wide reveal">La carga empieza con los datos de su cartera</h2>
-    <div class="split split--even split--top reveal">
+    <ul class="items reveal">
+      <li><b>Una reunión</b> para revisar cómo vende hoy en cuotas.</li>
+      <li><b>Su cartera actual</b>, en el formato en que la lleve.</li>
+      <li><b>El banco</b> donde recibe las cuotas y acceso a sus avisos de pago.</li>
+      <li><b>Una línea nueva de WhatsApp</b> a nombre de Fiori, en su cuenta de Meta.</li>
+      <li><b>Dónde instalar el sistema</b>: un servidor de Fiori o un hospedaje a su nombre.</li>
+      <li><b>Una persona que apruebe por escrito</b> los saldos y los textos de los mensajes.</li>
+      <li><b>Quienes van a llevar el sistema</b>, disponibles para la capacitación y el traspaso.</li>
+    </ul>
+    <p class="nota reveal"><b>Costos de terceros:</b> Fiori los paga a cada proveedor. Son los mensajes de WhatsApp, el servidor o el hospedaje y la comisión de su banco.</p>
+  </section>
+
+  <section class="slide">
+    <div class="inv">
       <div>
-        <span class="tag">Datos y cuentas</span>
-        <ul class="items check">
-          <li><label><input type="checkbox"><span><b>Una reunión</b> para revisar cómo vende hoy en cuotas: planes, inicial, plazos y atrasos.</span></label></li>
-          <li><label><input type="checkbox"><span><b>Su cartera actual</b>, en el formato en que la lleve: compradores, ventas, cuotas y pagos recibidos.</span></label></li>
-          <li><label><input type="checkbox"><span><b>El banco donde recibe las cuotas</b> y acceso a sus avisos de pago.</span></label></li>
-          <li><label><input type="checkbox"><span><b>Una línea nueva de WhatsApp</b> a nombre de Fiori, en su cuenta de Meta.</span></label></li>
-        </ul>
+        <p class="slide__label reveal">Inversión</p>
+        <p class="price reveal" aria-label="USD 3.000"><small>USD</small>3.000</p>
+        <h2 class="slide__heading reveal">Precio fijo, sin comisión sobre lo cobrado</h2>
+        <p class="slide__body reveal">Por la implementación, con un mes de acompañamiento incluido.</p>
       </div>
       <div>
-        <span class="tag">Decisiones y personas</span>
-        <ul class="items check">
-          <li><label><input type="checkbox"><span><b>Dónde instalar el sistema</b>: un servidor de Fiori o un hospedaje a su nombre. Lo elegimos con Fiori en el diagnóstico.</span></label></li>
-          <li><label><input type="checkbox"><span><b>Una persona que apruebe por escrito</b> los saldos cargados y los textos de los mensajes antes de enviarlos.</span></label></li>
-          <li><label><input type="checkbox"><span><b>Quienes van a llevar el sistema</b>, disponibles para la capacitación y el traspaso.</span></label></li>
-          <li><label><input type="checkbox"><span><b>Los costos de terceros</b>, que Fiori paga a cada proveedor: mensajes de WhatsApp, servidor u hospedaje y comisión de su banco.</span></label></li>
-        </ul>
+        <span class="tag reveal">Tres pagos, según el avance</span>
+        <ol class="pays reveal">
+          <li><b><small>USD</small>1.000</b><strong>Al firmar</strong><span>Empieza la fase 1.</span></li>
+          <li><b><small>USD</small>1.000</b><strong>A la entrega de la implementación</strong><span>Cuando Fiori aprueba los saldos y sale el primer aviso.</span></li>
+          <li><b><small>USD</small>1.000</b><strong>Al traspaso a su equipo</strong><span>Con el plan de mantenimiento definido.</span></li>
+        </ol>
+        <p class="nota reveal"><b>Mensualidad:</b> el mantenimiento después del traspaso. Se acuerda después de la entrega, a partir del plan de mantenimiento.</p>
       </div>
     </div>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Inversión</p>
-    <p class="price reveal" aria-label="USD 3.000"><small>USD</small>3.000</p>
-    <h2 class="slide__heading slide__heading--wide reveal">Precio fijo, sin comisión sobre lo cobrado</h2>
-    <p class="slide__body reveal" style="max-width:60ch">Por la implementación, con un mes de acompañamiento incluido.</p>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Inversión · Tres pagos</p>
-    <h2 class="slide__heading slide__heading--wide reveal">Los pagos siguen el avance del trabajo</h2>
-    <ol class="pays reveal">
-      <li class="pago pop" style="--d:.3s"><span class="tag">Pago 1 · Al firmar</span><b><small>USD</small>1.000</b><span>Con la firma empieza el diagnóstico.</span></li>
-      <li class="tramo"><span class="tag">Fase 1</span><span>Diagnóstico, configuración, carga de la cartera y cobro por WhatsApp</span></li>
-      <li class="pago pop" style="--d:.5s"><span class="tag">Pago 2 · A la entrega de la implementación</span><b><small>USD</small>1.000</b><span>Cuando Fiori aprueba los saldos y sale el primer aviso.</span></li>
-      <li class="tramo"><span class="tag">Fase 2</span><span>Acompañamiento, capacitación y traspaso</span></li>
-      <li class="pago pop" style="--d:.7s"><span class="tag">Pago 3 · Al traspaso a su equipo</span><b><small>USD</small>1.000</b><span>Con el plan de mantenimiento definido.</span></li>
-    </ol>
-    <p class="mens reveal"><span class="tag">Mensualidad</span><span>El mantenimiento después del traspaso. Se acuerda después de la entrega, a partir del plan de mantenimiento.</span></p>
-  </section>
-
-  <section class="slide slide--center">
-    <h2 class="slide__heading reveal">Postropicalia</h2>
   </section>
 
 </div>
@@ -827,56 +438,6 @@
   new SlideEngine();
   finishSlideRender();
 
-  // ===== MICROINTERACCIONES =====
-  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function once(slide, fn, th) {
-    var io = new IntersectionObserver(function(en) { if (en[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: th || TH });
-    io.observe(slide);
-  }
-  function link(scope, srcSel, attr, tgtSel) {
-    scope.querySelectorAll(srcSel).forEach(function(src) {
-      function lit(on) { scope.querySelectorAll(tgtSel).forEach(function(t) { if (t.dataset[attr] === src.dataset[attr]) t.classList.toggle('is-lit', on); }); }
-      ['mouseenter', 'focus'].forEach(function(ev) { src.addEventListener(ev, function() { lit(true); }); });
-      ['mouseleave', 'blur'].forEach(function(ev) { src.addEventListener(ev, function() { lit(false); }); });
-    });
-  }
-
-  (function() {
-    var s = document.getElementById('s-problema'), q = s.querySelector('.typed'), text = q.textContent,
-      win = s.querySelector('.chat__win'), rows = s.querySelectorAll('.resp__row'), caret = s.querySelector('.caret');
-    link(s, '.qs li', 'q', '.slot');
-    link(s, '.slot', 'q', '.qs li');
-    if (RM) return;
-    win.classList.add('is-streaming');
-    once(win, function() {
-      q.textContent = ''; var i = 0;
-      (function type() {
-        q.textContent = text.slice(0, ++i);
-        if (i < text.length) return setTimeout(type, 42);
-        caret.classList.add('done');
-        rows.forEach(function(r, k) { setTimeout(function() { r.classList.add('is-in'); }, 350 + k * 260); });
-      })();
-    }, .6);
-  })();
-
-  document.querySelectorAll('.stepper').forEach(function(fig) {
-    var parts = fig.querySelectorAll('[data-s]'), caps = fig.querySelectorAll('.cap li'), N = caps.length, range = fig.querySelector('input[type=range]'), n = N, timer;
-    function show(k) {
-      n = Math.max(1, Math.min(N, k));
-      parts.forEach(function(p) { var s = +p.getAttribute('data-s'); p.classList.toggle('off', s > n); p.classList.toggle('now', s === n && n < N); });
-      caps.forEach(function(c, i) { c.hidden = !PHONE && i !== n - 1; });
-      range.value = n;
-    }
-    function stop() { clearInterval(timer); timer = null; }
-    fig.querySelectorAll('[data-go]').forEach(function(b) { b.onclick = function() { stop(); show(n + +b.dataset.go); }; });
-    range.oninput = function() { stop(); show(+range.value); };
-    fig.querySelector('[data-play]').onclick = function() {
-      stop(); show(1);
-      if (RM) return show(N);
-      timer = setInterval(function() { if (n >= N) return stop(); show(n + 1); }, 3200);
-    };
-    show(N);
-  });
 </script>
 </body>
 </html>
