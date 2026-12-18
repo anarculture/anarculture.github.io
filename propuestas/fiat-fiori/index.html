@@ -112,10 +112,23 @@
   figcaption b { color: var(--text); font-weight: 600; }
   figcaption { margin-top: clamp(8px, 1.4vh, 14px); font: 500 clamp(12px, 1.15vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); max-width: 60ch; }
 
-  /* 1 · portada con el problema */
+  /* 1 · portada con el problema en tres preguntas */
   .slide--title .slide__body { max-width: 52ch; }
+  .preguntas { list-style: none; display: grid; gap: 2px; font: 400 clamp(26px, 2.8vw, 38px)/1.15 var(--font-display); letter-spacing: -.01em; }
 
-  /* 2 · las dos fases: pasos, plazo de cada uno y cierre */
+  /* 2 · la demo: nota arriba, la demo ocupa el resto y una línea al pie */
+  .slide--demo { justify-content: flex-start; gap: clamp(6px, 1.2vh, 12px); padding: clamp(12px, 2.5vh, 28px) clamp(60px, 5vw, 76px) clamp(34px, 5.5vh, 52px) clamp(20px, 4vw, 64px); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .demo-note { margin: 0; padding-right: 120px; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.4; color: var(--text-dim); max-width: none; }
+  .demo-note .slide__label { display: inline; margin-right: 10px; }
+  .demo-foot { margin: 0; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.35; color: var(--text-dim); }
+  .demo-foot b { color: var(--text); font-weight: 600; }
+  .demo-shell { flex: 1; min-height: 0; overflow: auto; }
+  .demo-shell .pd { transform-origin: top center; }
+  .nojs { padding: 10px 14px; border: 1.5px dashed var(--border-bright); border-radius: 8px; font-size: 15px; color: var(--text-dim); }
+  .js .nojs { display: none; }
+
+  /* 3 · las dos fases: pasos, plazo de cada uno y cierre */
   .fases { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); }
   .fase { display: grid; align-content: start; gap: clamp(8px, 1.4vh, 14px); padding-top: clamp(10px, 1.8vh, 18px); border-top: 2.5px solid var(--accent); }
   .fase h3 { font: 400 clamp(24px, 2.5vw, 34px)/1.05 var(--font-display); letter-spacing: -.01em; }
@@ -127,7 +140,7 @@
   .fase__cierre { padding: 8px 12px; border-radius: 6px; background: var(--accent-dim); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.35; }
   .fase__cierre b { font: 600 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
 
-  /* 3, 4 y 5 · listas */
+  /* 4 y 5 · listas */
   .items { list-style: none; columns: 2; column-gap: clamp(24px, 5vw, 80px); }
   .items > li { break-inside: avoid; padding: clamp(7px, 1.3vh, 13px) 0; border-top: 1px solid var(--border); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.3; color: var(--text-dim); text-wrap: pretty; }
   .items b { color: var(--text); font-weight: 600; }
@@ -149,6 +162,7 @@
   .pays b small { font: 500 12px var(--font-mono); letter-spacing: .04em; color: var(--text-dim); vertical-align: 1.2em; margin-right: 5px; }
   .pays strong { font-weight: 600; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.25; }
   .pays span { grid-column: 2; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.3; color: var(--text-dim); }
+  .vigencia { font: 500 clamp(12px, 1.2vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); }
 
   @media (max-height: 700px) {
     .slide { gap: 12px; }
@@ -184,9 +198,121 @@
     .pasos li { padding-block: 5px; }
     .items > li { padding-block: 7px; }
     .price { font-size: 96px; }
+    .preguntas { font-size: 28px; }
+    .slide--demo { padding: 20px 8px; }
+    .demo-note, .demo-foot { padding: 0 12px; }
+    .demo-shell { overflow: visible; }
     .slide[data-slide-check] { outline: 0; }
     .slide[data-slide-check]::after { display: none; }
     .deck-dots, .deck-counter, .deck-hints { display: none; }
+  }
+
+  /* ===== DEMO: prototipo con los colores y la letra de esta presentación ===== */
+  .pd { --pbg: #f4f4f1; --ln: #dcdad3; --mu: #5a5853; --ch: #e6e4de; --su: #ecebe6; --mk: var(--accent); --mkt: var(--accent-dim);
+    --okb: #e3f2e8; --okf: #1d7443; --okl: #b5dcc2; --wb: #fbf0d6; --wf: #6b4a00; --wl: #eed79c; --bb: #f8e4ea; --bf: #a01d48; --bl: #ebbccb;
+    padding: 14px; border: 1px solid var(--ln); border-radius: 16px; background: var(--pbg); color: var(--text); font: 14px/1.4 var(--font-body); }
+  .pd p, .pd ol, .pd ul { margin: 0; padding: 0; max-width: none; }
+  .pd button { font: inherit; cursor: pointer; color: inherit; margin: 0; -webkit-tap-highlight-color: transparent; }
+  .pd button:focus-visible { outline: 2px solid var(--mk); outline-offset: 2px; }
+  .pd .cf { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pd-hd { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 10px; }
+  .pd-br { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-right: auto; }
+  .pd-br small { display: block; font-size: 12px; font-weight: 400; color: var(--mu); }
+  .pd-tag { font-size: 11.5px; font-weight: 600; background: var(--wb); color: var(--wf); border: 1px solid var(--wl); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .pd-bar { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+  .pd-pa { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; }
+  .pd-pa li { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--ln); color: var(--mu); white-space: nowrap; }
+  .pd-pa li.d { color: var(--okf); border-color: var(--okl); background: var(--okb); }
+  .pd-pa li.c { background: var(--mk); border-color: var(--mk); color: #fff; font-weight: 600; }
+  .pd-hi { position: relative; overflow: hidden; display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--ln); border-radius: 12px; padding: 8px 10px; margin-bottom: 12px; font-size: 13.5px; }
+  .pd-tm { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--mk); }
+  .pd-hi p { flex: 1; }
+  .pd .pd-hl { display: none; }
+  .pd-rs { background: transparent; border: 1px solid var(--ln); border-radius: 10px; min-height: 30px; padding: 4px 10px; font-weight: 600; font-size: 12px; white-space: nowrap; flex: none; }
+  .pd-tabs { display: none; }
+  .pd-ro { font: 600 11.5px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mu); margin-bottom: 6px !important; text-align: center; }
+  .js .pd-pane:not(.off) .pd-ro { color: var(--mk); }
+  .pd-gr { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .pd-lg { width: 30px; height: 30px; border-radius: 50%; background: var(--mk); color: #fff; font-weight: 600; font-size: 11.5px; display: grid; place-items: center; flex: none; }
+
+  /* panel de Fiori */
+  .pd-pn { background: #fff; border: 1px solid var(--ln); border-radius: 16px; overflow: hidden; max-width: 460px; margin: 0 auto; }
+  .pd-pnh { background: #111111; color: #f2f2ef; display: flex; gap: 9px; align-items: center; padding: 10px 12px; font-weight: 600; }
+  .pd-pnh small { display: block; font-size: 11.5px; font-weight: 400; color: #b9b7b1; }
+  .pd-kp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--ln); border-bottom: 1px solid var(--ln); }
+  .pd-k { background: #fff; padding: 8px 12px; }
+  .pd-k small { display: block; color: var(--mu); font-size: 12px; }
+  .pd-k b { display: block; font-size: 18px; font-weight: 600; line-height: 1.2; }
+  .pd-k span { display: block; font-size: 11.5px; color: var(--mu); }
+  .pd-k.nw b { color: var(--bf); }
+  .pd-h5 { font-size: 12.5px; font-weight: 600; padding: 9px 12px 0 !important; }
+  .pd-ls { list-style: none; padding: 4px 12px 8px !important; }
+  .pd-ls li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--su); font-size: 13px; }
+  .pd-ls li:last-child { border-bottom: 0; }
+  .pd-ls li.on { margin: 0 -12px; padding-inline: 12px; background: var(--mkt); }
+  .pd-ls small { color: var(--mu); }
+  .pd-pi { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid; white-space: nowrap; }
+  .pd-pi.ok { background: var(--okb); color: var(--okf); border-color: var(--okl); }
+  .pd-pi.wa { background: var(--wb); color: var(--wf); border-color: var(--wl); }
+  .pd-pi.ba { background: var(--bb); color: var(--bf); border-color: var(--bl); }
+  .pd-pg { margin: 0 12px 8px !important; border-radius: 10px; padding: 7px 10px !important; font-size: 12.5px; }
+  .pd-pg.ok { background: var(--okb); border: 1px solid var(--okl); color: var(--okf); }
+  .pd-pg.rv { border: 1px dashed var(--bf); color: var(--bf); }
+
+  /* WhatsApp del comprador */
+  .pd-tl { max-width: 300px; margin: 0 auto; background: #18181b; border-radius: 40px; padding: 9px; box-shadow: 0 14px 34px rgba(0,0,0,.22); }
+  .pd-sc { background: #fff; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; height: 470px; }
+  .pd-sb { height: 26px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: 11.5px; font-weight: 600; position: relative; }
+  .pd-sb i { position: absolute; left: 50%; top: 5px; width: 78px; height: 16px; margin-left: -39px; background: #18181b; border-radius: 99px; }
+  .pd-phd { background: #008069; color: #fff; display: flex; gap: 8px; align-items: center; padding: 7px 10px; font-weight: 600; flex: none; }
+  .pd-phd small { display: block; font-size: 11.5px; font-weight: 400; opacity: .8; }
+  .pd-cht { flex: 1; overflow: auto; background: #efeae2; padding: 10px 8px; display: flex; flex-direction: column; gap: 6px; }
+  .pd-m { max-width: 90%; align-self: flex-start; background: #fff; border-radius: 8px; padding: 6px 8px 4px; font-size: 12.5px; white-space: pre-line; box-shadow: 0 1px .5px rgba(0,0,0,.13); }
+  .pd-m time { display: block; text-align: right; font-size: 11px; color: #667781; }
+  .pd-sy { align-self: center; background: #ffeecd; color: #54656f; font-size: 11.5px; border-radius: 6px; padding: 3px 8px; text-align: center; }
+  .pd-dy { align-self: center; background: #fff; color: #54656f; font-size: 11.5px; border-radius: 6px; padding: 3px 8px; }
+  .pd-em { margin: auto !important; color: #54656f; font-size: 12.5px; text-align: center; padding: 0 20px !important; }
+  .pd-wi { display: flex; gap: 6px; align-items: center; padding: 6px 8px; background: #f0f2f5; flex: none; }
+  .pd-wi span { flex: 1; background: #fff; border-radius: 999px; padding: 6px 12px; color: #8696a0; font-size: 12.5px; }
+  .pd-wi i { width: 32px; height: 32px; border-radius: 50%; background: #00a884; flex: none; }
+
+  /* teléfono y tableta: una vista a la vez, con pestañas */
+  @media (max-width: 959px) {
+    .pd { padding: 12px 10px; }
+    .pd-gr { grid-template-columns: 1fr; gap: 18px; }
+    .pd-hd { margin-bottom: 8px; }
+    .pd-bar { align-items: center; flex-wrap: wrap; }
+    .pd-pa { flex-wrap: nowrap; gap: 6px; }
+    .pd-pa li { padding: 0; min-width: 26px; line-height: 24px; text-align: center; font-weight: 600; }
+    .pd-pa li span { display: none; }
+    .pd .pd-hl { display: inline; }
+    .pd-hi { align-items: stretch; }
+    .pd-hi p { align-self: center; }
+    .js .pd-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; padding: 4px; background: var(--ch); border-radius: 14px; }
+    .pd-tabs > span { display: block; text-align: center; border-radius: 10px; padding: 6px 4px; font-weight: 600; font-size: 13.5px; line-height: 1.2; color: var(--mu); }
+    .pd-tabs > span small { display: block; font-size: 11px; font-weight: 400; }
+    .pd-tabs > span.on { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+    .js .pd-pane.off { display: none; }
+    .js .pd-ro { display: none; }
+  }
+  /* teléfono en vertical: la demo cabe entera en la pantalla mientras corre; el chat muestra lo último al pie */
+  @media (max-width: 700px) and (min-height: 560px) {
+    .js .slide--demo { height: 100dvh; min-height: 0; padding: 12px 8px; gap: 8px; }
+    .slide--demo .demo-note, .slide--demo .demo-foot { font-size: 13px; line-height: 1.35; }
+    .js .demo-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .js .demo-shell .pd { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 8px; }
+    .pd-hd { flex-wrap: nowrap; margin-bottom: 6px; }
+    .pd-br small { display: none; }
+    .pd-bar { margin-bottom: 6px; }
+    .pd-hi { margin-bottom: 8px; padding: 6px 10px; font-size: 13px; }
+    .js .pd-tabs { margin-bottom: 8px; padding: 3px; }
+    .pd-tabs > span { padding: 4px; font-size: 13px; }
+    .pd-tabs > span small { display: inline; margin-left: 4px; }
+    .js .pd-gr { flex: 1; min-height: 0; display: block; }
+    .js .pd-pane:not(.off), .js .pd-pane > div { height: 100%; }
+    .js .pd-tl { height: 100%; display: flex; flex-direction: column; }
+    .js .pd-sc { flex: 1; min-height: 0; height: auto; }
+    .js .pd-pn { max-height: 100%; overflow: auto; }
   }
 </style>
 </head>
@@ -196,8 +322,46 @@
   <section class="slide slide--title">
     <p class="slide__label reveal">Propuesta de Postropicalia · Diciembre de 2026</p>
     <h1 class="slide__hero reveal">Cartera en cuotas en un solo lugar</h1>
-    <p class="slide__body reveal">Fiori ya financia en cuotas las ventas del concesionario. Hoy <b>no está en un solo lugar</b> quién está al día, qué cuotas vencen esta semana ni a qué cuota corresponde cada pago.</p>
+    <p class="slide__body reveal">Fiori ya financia en cuotas las ventas del concesionario. Hoy la respuesta a estas tres preguntas <b>no está en un solo lugar</b>:</p>
+    <ul class="preguntas reveal">
+      <li>¿Quién está al día?</li>
+      <li>¿Qué vence esta semana?</li>
+      <li>¿De qué cuota es este pago?</li>
+    </ul>
     <p class="slide__meta reveal"><span>Fiat Fiori</span><span>Financiadora del concesionario</span></p>
+  </section>
+
+  <section class="slide slide--demo" id="s-demo">
+    <h2 class="slide__heading sr-only">La demo: el panel de Fiori y el WhatsApp del comprador</h2>
+    <p class="demo-note"><span class="slide__label">La demo</span> Una cuota en tres pasos: la cartera en un lugar, sale el aviso y el pago se cruza solo. Se reproduce sola. Es un prototipo de DalePagos con datos ficticios: no es el sistema instalado y no se conecta a nada.</p>
+    <p class="nojs">Su visor muestra una vista fija: el final de la cuota. Para verla en movimiento, abra este enlace en un navegador como Chrome o Safari.</p>
+    <div class="demo-shell">
+    <div class="pd" aria-label="Demo del panel de Fiat Fiori y el WhatsApp del comprador">
+      <div class="pd-hd">
+        <span class="pd-br"><span class="pd-lg">FF</span><span>Fiat Fiori<small>Cartera en cuotas</small></span></span>
+        <span class="pd-tag">Prototipo · datos ficticios</span>
+      </div>
+      <div class="pd-bar">
+        <ol class="pd-pa" aria-label="Pasos"><!--pasos--><li class="d">1<span> · La cartera en un lugar</span></li><li class="d">2<span> · Sale el aviso</span></li><li class="c">3<span> · El pago se cruza solo</span></li><!--/pasos--></ol>
+        <button type="button" class="pd-rs" aria-pressed="false" hidden>Pausar</button>
+      </div>
+      <div class="pd-hi"><p data-v="hint"><!--hint--><b class="pd-hl">El pago se cruza solo. </b>En el panel, José queda al día y el pago que no cuadra queda aparte para revisar.<!--/hint--></p><i class="pd-tm"></i></div>
+      <div class="pd-tabs" aria-hidden="true"><span data-t="panel" class="on">Panel<small>Fiori</small></span><span data-t="tel">WhatsApp<small>comprador</small></span></div>
+      <!-- Vista fija para visores sin JavaScript: el último momento, copiado de lo que dibuja el script.
+           El script la reemplaza al cargar; si cambia lo que dibuja, hay que volver a copiarla aquí. -->
+      <div class="pd-gr">
+        <div class="pd-pane" data-p="panel"><p class="pd-ro">Panel · Fiori</p><div data-v="panel"><!--panel--><div class="pd-pn"><div class="pd-pnh"><span class="pd-lg">FF</span><div>Fiat Fiori<small>Panel · semana del 11 al 15 de enero</small></div></div><div class="pd-kp"><div class="pd-k"><small>Cartera vigente</small><b><span class="cf">US$ 186.100</span></b><span>38 contratos</span></div><div class="pd-k"><small>Vence esta semana</small><b><span class="cf">5 cuotas</span></b><span><span class="cf">US$ 1.640</span></span></div><div class="pd-k"><small>En atraso</small><b><span class="cf">3 contratos</span></b><span><span class="cf">US$ 1.150</span></span></div><div class="pd-k nw"><small>Pagos por revisar</small><b><span class="cf">1 pago</span></b><span><span class="cf">US$ 280,00</span></span></div></div><p class="pd-h5">Cuotas de esta semana</p><ul class="pd-ls"><li class="on"><span><small class="cf">N.º 0417</small> José Rivas</span><span class="pd-pi ok">Al día · 7 de 24</span></li><li><span><small class="cf">N.º 0421</small> Carmen Ortega</span><span class="pd-pi wa">Vence hoy</span></li><li><span><small class="cf">N.º 0398</small> María Salazar</span><span class="pd-pi ok">Al día · 11 de 36</span></li><li><span><small class="cf">N.º 0352</small> Luis Paredes</span><span class="pd-pi ba">12 días de atraso</span></li></ul><p class="pd-pg ok">Pago cruzado: <span class="cf">US$ 300,00</span> · ref. 008841 → N.º 0417, cuota 7.</p><p class="pd-pg rv">Por revisar: <span class="cf">US$ 280,00</span> · ref. 007302 no cuadra con ninguna cuota.</p></div><!--/panel--></div></div>
+        <div class="pd-pane" data-p="tel"><p class="pd-ro">WhatsApp · comprador</p><div data-v="tel"><!--tel--><div class="pd-tl"><div class="pd-sc"><div class="pd-sb"><span class="cf">10:42</span><i></i><span>●●●</span></div><div class="pd-phd"><span class="pd-lg">FF</span><div>Fiat Fiori ✓<small>Cuenta de empresa</small></div></div><div class="pd-cht"><p class="pd-dy">mié 13 ene</p><div class="pd-m">Hola, José. Te escribe Fiat Fiori.
+
+Tu cuota 7 de 24 de US$ 300,00 vence el viernes 15 de enero.
+Contrato N.º 0417 · Fiat Argo.
+Cuando pagues, el recibo te llega aquí.<time>9:00</time></div><p class="pd-dy">jue 14 ene</p><p class="pd-sy">José paga desde su banco · ref. 008841</p><div class="pd-m">Recibo de Fiat Fiori
+Recibimos US$ 300,00. Referencia 008841.
+Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></div><div class="pd-wi"><span>Mensaje</span><i></i></div></div></div><!--/tel--></div></div>
+      </div>
+    </div>
+    </div>
+    <p class="demo-foot">Además: <b>capacitación con guías</b> para su equipo, <b>un mes de acompañamiento</b> y <b>un plan de mantenimiento</b> por escrito.</p>
   </section>
 
   <section class="slide">
@@ -228,20 +392,6 @@
       </ol>
       <figcaption><b>De la firma al traspaso, unos dos meses.</b> Depende de los datos de la cartera, del alta de la línea en Meta y de que Fiori apruebe saldos y textos.</figcaption>
     </figure>
-  </section>
-
-  <section class="slide">
-    <p class="slide__label reveal">Qué recibe Fiori</p>
-    <h2 class="slide__heading slide__heading--wide reveal">El sistema con su marca y su equipo preparado para llevarlo</h2>
-    <ul class="items reveal">
-      <li><b>DalePagos, nuestro motor de venta en cuotas</b>, con la marca, los planes, las reglas y la política de atrasos de Fiori.</li>
-      <li><b>Su cartera actual</b>, cargada y conciliada, con los saldos aprobados por Fiori.</li>
-      <li><b>Una línea de WhatsApp a nombre de Fiori</b>: planes, avisos, recordatorios y recibos.</li>
-      <li><b>Un panel</b>, en escritorio o teléfono. Cada semana muestra la cartera vigente, lo que vence, el atraso y los pagos que no cuadran con ninguna cuota.</li>
-      <li><b>Capacitación con guías</b> para quienes registran ventas y administran la cartera.</li>
-      <li><b>Un mes de acompañamiento</b>, con un reporte que compara la cartera con el punto de partida.</li>
-      <li><b>Un plan de mantenimiento por escrito</b>, para que su equipo siga con el sistema.</li>
-    </ul>
   </section>
 
   <section class="slide">
@@ -278,6 +428,7 @@
         <p class="price reveal" aria-label="USD 3.000"><small>USD</small>3.000</p>
         <h2 class="slide__heading reveal">Precio fijo, sin comisión sobre lo cobrado</h2>
         <p class="slide__body reveal">Por la implementación, con un mes de acompañamiento incluido.</p>
+        <p class="vigencia reveal">Esta propuesta vale hasta el 31 de enero de 2027.</p>
       </div>
       <div>
         <span class="tag reveal">Tres pagos, según el avance</span>
@@ -392,6 +543,8 @@
     var self = this;
     document.addEventListener('keydown', function(e) {
       if (e.target.closest('.diagram-shell,.fig-scroll,.table-scroll,.code-scroll,input,textarea,select,[contenteditable]')) return;
+      // Espacio y Enter sobre un botón (Pausar, un punto del índice) lo activan; las flechas siguen moviendo la presentación.
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button')) return;
       var open = self.overlay.classList.contains('open');
       if (e.key === 'Escape' && open) { e.preventDefault(); self.closeOverlay(); return; }
       if (e.key === 'o' || e.key === 'O' || e.key === '?') { e.preventDefault(); open ? self.closeOverlay() : self.openOverlay(e.key === '?' ? 'help' : 'outline'); return; }
@@ -434,6 +587,146 @@
     try { localStorage.setItem(this.storeKey, String(c)); } catch (e) {}
   };
   SlideEngine.prototype.fadeHints = function() { clearTimeout(this.hintTimer); this.hints.classList.add('faded'); };
+
+  // ===== DEMO: una cuota de la cartera de Fiori en cuatro momentos (motor de la demo de Palacio del Blumer) =====
+  (function() {
+  var R = document.querySelector('.pd'); if (!R) return;
+  function cf(s) { return '<span class="cf">' + s + '</span>'; }
+  /* p: momento del motor · v: vista que se ve en el teléfono */
+  var S = { p: 0, v: 'panel' };
+  /* Datos ficticios: los totales de la cartera son redondos y se escriben sin decimales; las cuotas, con céntimos. */
+  function panel() {
+    var fin = S.p >= 2, h = '';
+    h += '<div class="pd-pn"><div class="pd-pnh"><span class="pd-lg">FF</span><div>Fiat Fiori<small>Panel · semana del 11 al 15 de enero</small></div></div><div class="pd-kp">';
+    h += '<div class="pd-k"><small>Cartera vigente</small><b>' + cf(fin ? 'US$ 186.100' : 'US$ 186.400') + '</b><span>38 contratos</span></div>';
+    h += '<div class="pd-k"><small>Vence esta semana</small><b>' + cf(fin ? '5 cuotas' : '6 cuotas') + '</b><span>' + cf(fin ? 'US$ 1.640' : 'US$ 1.940') + '</span></div>';
+    h += '<div class="pd-k"><small>En atraso</small><b>' + cf('3 contratos') + '</b><span>' + cf('US$ 1.150') + '</span></div>';
+    h += '<div class="pd-k' + (fin ? ' nw' : '') + '"><small>Pagos por revisar</small><b>' + cf(fin ? '1 pago' : 'Ninguno') + '</b><span>' + (fin ? cf('US$ 280,00') : 'todos cuadran') + '</span></div></div>';
+    h += '<p class="pd-h5">Cuotas de esta semana</p><ul class="pd-ls">';
+    [
+      { n: '0417', c: 'José Rivas', s: fin ? 'Al día · 7 de 24' : 'Vence vie 15', t: fin ? 'ok' : 'wa', on: 1 },
+      { n: '0421', c: 'Carmen Ortega', s: 'Vence hoy', t: 'wa' },
+      { n: '0398', c: 'María Salazar', s: 'Al día · 11 de 36', t: 'ok' },
+      { n: '0352', c: 'Luis Paredes', s: '12 días de atraso', t: 'ba' }
+    ].forEach(function(w) { h += '<li' + (w.on ? ' class="on"' : '') + '><span><small class="cf">N.º ' + w.n + '</small> ' + w.c + '</span><span class="pd-pi ' + w.t + '">' + w.s + '</span></li>'; });
+    h += '</ul>';
+    if (fin) {
+      h += '<p class="pd-pg ok">Pago cruzado: ' + cf('US$ 300,00') + ' · ref. 008841 → N.º 0417, cuota 7.</p>';
+      h += '<p class="pd-pg rv">Por revisar: ' + cf('US$ 280,00') + ' · ref. 007302 no cuadra con ninguna cuota.</p>';
+    }
+    return h + '</div>';
+  }
+  function tel() {
+    var L = [];
+    if (S.p >= 1) {
+      L.push({ dd: 'mié 13 ene' });
+      L.push({ t: 'Hola, José. Te escribe Fiat Fiori.\n\nTu cuota 7 de 24 de US$ 300,00 vence el viernes 15 de enero.\nContrato N.º 0417 · Fiat Argo.\nCuando pagues, el recibo te llega aquí.', h: '9:00' });
+    }
+    if (S.p >= 2) {
+      L.push({ dd: 'jue 14 ene' });
+      L.push({ y: 'José paga desde su banco · ref. 008841' });
+      L.push({ t: 'Recibo de Fiat Fiori\nRecibimos US$ 300,00. Referencia 008841.\nCuota 7 de 24 pagada. La próxima, el 15 de febrero.', h: '10:42' });
+    }
+    var h = '<div class="pd-tl"><div class="pd-sc"><div class="pd-sb"><span class="cf">' + (S.p >= 2 ? '10:42' : '9:00') + '</span><i></i><span>●●●</span></div><div class="pd-phd"><span class="pd-lg">FF</span><div>Fiat Fiori ✓<small>Cuenta de empresa</small></div></div><div class="pd-cht">';
+    if (!L.length) h += '<p class="pd-em">Aquí llega el aviso dos días antes de cada cuota.</p>';
+    L.forEach(function(m) {
+      if (m.y) { h += '<p class="pd-sy">' + m.y + '</p>'; return; } if (m.dd) { h += '<p class="pd-dy">' + m.dd + '</p>'; return; }
+      h += '<div class="pd-m">' + m.t + '<time>' + m.h + '</time></div>';
+    });
+    return h + '</div><div class="pd-wi"><span>Mensaje</span><i></i></div></div></div>';
+  }
+  /* Cada momento fija el estado del motor (p), la vista que se ve en el teléfono (v), el paso que marca (s)
+     y cuánto dura en pantalla (ms), pensado para leer la frase y lo que cambió. En total, 23 s. */
+  var PASOS = ['La cartera en un lugar', 'Sale el aviso', 'El pago se cruza solo'];
+  var T = [
+    { p: 0, v: 'panel', s: 0, ms: 6000, t: 'Fiori ve su cartera en un solo lugar: quién está al día, qué vence esta semana y quién va atrasado.' },
+    { p: 1, v: 'tel', s: 1, ms: 6000, t: 'Dos días antes, a José le llega el aviso de su cuota 7 por el WhatsApp de Fiori.' },
+    { p: 2, v: 'tel', s: 2, ms: 5000, t: 'José paga desde su banco. El pago se anota en su cuota y el recibo le llega solo.' },
+    { p: 2, v: 'panel', s: 2, ms: 6000, t: 'En el panel, José queda al día y el pago que no cuadra queda aparte para revisar.' }
+  ];
+  var B = 0, TM = 0, VIS = false;
+  var RMD = matchMedia('(prefers-reduced-motion: reduce)');
+  // Con movimiento reducido la demo no arranca sola: queda en el último momento hasta que se pulse el botón.
+  var PAUSA = RMD.matches;
+  var GR = R.querySelector('.pd-gr'), HI = R.querySelector('.pd-hi'), BAR = R.querySelector('.pd-tm'), PP = R.querySelector('.pd-rs');
+  var CABE = matchMedia('(max-width: 700px) and (min-height: 560px)');
+  function dr() {
+    var b = T[B];
+    R.querySelector('[data-v=panel]').innerHTML = panel(); R.querySelector('[data-v=tel]').innerHTML = tel();
+    var h = ''; PASOS.forEach(function(l, j) { h += '<li class="' + (j < b.s ? 'd' : j === b.s ? 'c' : '') + '">' + (j + 1) + '<span> · ' + l + '</span></li>'; });
+    R.querySelector('.pd-pa').innerHTML = h;
+    R.querySelector('[data-v=hint]').innerHTML = '<b class="pd-hl">' + PASOS[b.s] + '. </b>' + b.t;
+    R.querySelectorAll('.pd-tabs span').forEach(function(s) { s.classList.toggle('on', s.getAttribute('data-t') === S.v); });
+    R.querySelectorAll('.pd-pane').forEach(function(p) { p.classList.toggle('off', p.getAttribute('data-p') !== S.v); });
+    var ch = R.querySelector('.pd-cht'); if (ch) ch.scrollTop = ch.scrollHeight;
+  }
+  function pon(i) { B = i; S.p = T[i].p; S.v = T[i].v; dr(); }
+  /* En el teléfono se ve una vista a la vez y cada una mide distinto. El alto se fija al del momento más alto
+     para que la diapositiva no cambie de tamaño mientras corre ni empuje a la siguiente. */
+  function medir() {
+    var b0 = B; GR.style.minHeight = ''; HI.style.minHeight = '';
+    var g = 0, hi = 0;
+    for (var i = 0; i < T.length; i++) { pon(i); g = Math.max(g, GR.offsetHeight); hi = Math.max(hi, HI.offsetHeight); }
+    // Si la demo cabe en la pantalla, el alto de las vistas lo da la pantalla, no el momento más alto.
+    if (!CABE.matches) GR.style.minHeight = g + 'px';
+    HI.style.minHeight = hi + 'px'; pon(b0);
+  }
+  function barra(ms) {
+    BAR.style.transition = 'none'; BAR.style.width = '0';
+    if (!ms) return;
+    void BAR.offsetWidth;
+    BAR.style.transition = 'width ' + ms + 'ms linear'; BAR.style.width = '100%';
+  }
+  function corre() {
+    clearTimeout(TM);
+    if (!VIS || PAUSA) { barra(0); return; }
+    var ms = T[B].ms; barra(ms);
+    TM = setTimeout(function() { pon((B + 1) % T.length); corre(); }, ms);
+  }
+  PP.hidden = false;
+  if (PAUSA) PP.textContent = 'Reproducir';
+  PP.addEventListener('click', function() {
+    if (PP.textContent === 'Reproducir') pon(0);
+    PAUSA = !PAUSA; PP.textContent = PAUSA ? 'Seguir' : 'Pausar'; PP.setAttribute('aria-pressed', PAUSA);
+    corre();
+  });
+  // Corre solo mientras la demo está a la vista, y empieza desde el primer momento cada vez que se llega a ella.
+  new IntersectionObserver(function(en) {
+    var v = en[0].isIntersecting;
+    if (v && !VIS) { VIS = true; if (!PAUSA) pon(0); corre(); } else if (!v && VIS) { VIS = false; corre(); }
+  }, { threshold: .3 }).observe(R);
+  var rq = 0;
+  addEventListener('resize', function() { cancelAnimationFrame(rq); rq = requestAnimationFrame(medir); });
+  if (document.fonts) document.fonts.ready.then(medir);
+  medir(); pon(PAUSA ? T.length - 1 : 0);
+  })();
+
+  // La demo se diseñó para leerse de arriba abajo; en una diapositiva se escala hasta caber, sin bajar de 0,72
+  // para que la letra siga legible. Por debajo de eso la demo se desplaza dentro de su marco.
+  (function() {
+    var shell = document.querySelector('.demo-shell'), pd = shell && shell.querySelector('.pd');
+    if (!pd) return;
+    var small = matchMedia('(max-width: 700px), (max-height: 480px)');
+    // La escala solo baja cuando aparece un estado más alto: así la demo no cambia de tamaño a cada momento.
+    var tallest = 0;
+    function fit(reset) {
+      if (reset === true) tallest = 0;
+      pd.style.zoom = '';
+      if (small.matches) return;
+      tallest = Math.max(tallest, pd.offsetHeight);
+      var want = shell.clientHeight / tallest;
+      pd.style.zoom = want < 1 ? Math.max(.72, want).toFixed(3) : '';
+    }
+    var queued = false;
+    new MutationObserver(function() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function() { queued = false; fit(); });
+    }).observe(pd, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    addEventListener('resize', function() { fit(true); });
+    if (document.fonts) document.fonts.ready.then(function() { fit(true); });
+    fit(true);
+  })();
 
   new SlideEngine();
   finishSlideRender();
