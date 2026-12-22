@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cartera en cuotas en un solo lugar · Fiat Fiori</title>
+<title>Cartera en cuotas en un solo lugar · Fiat Mirafiori</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%235ec4bb' stroke-width='5'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -164,6 +164,46 @@
   .pays span { grid-column: 2; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.3; color: var(--text-dim); }
   .vigencia { font: 500 clamp(12px, 1.2vw, 14px)/1.4 var(--font-mono); color: var(--text-dim); }
 
+
+  /* 3 · comparación de planes: la columna recomendada lleva tinte y regla; las tres filas que la distinguen, peso */
+  .comp { width: 100%; max-width: 1040px; border-collapse: collapse; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.25; }
+  .comp th, .comp td { text-align: left; padding: clamp(5px, 1vh, 10px) 14px; border-top: 1px solid var(--border); font-weight: 400; }
+  .comp thead th { vertical-align: bottom; border-top: 0; font: 400 clamp(24px, 2.6vw, 36px)/1.05 var(--font-display); letter-spacing: -.01em; width: 24%; }
+  .comp thead .comp__ft { width: 52%; padding-left: 0; }
+  .comp thead small { display: block; margin-top: 4px; font: 500 clamp(12px, 1.1vw, 13px)/1.3 var(--font-mono); letter-spacing: 0; color: var(--text-dim); }
+  .comp thead .comp__es { border-bottom: 2px solid var(--border-bright); }
+  .comp thead .comp__au { border-bottom: 2.5px solid var(--accent); }
+  .comp tbody th { padding-left: 0; color: var(--text-dim); }
+  .comp td { font-weight: 500; }
+  .comp td:last-child, .comp thead .comp__au { background: var(--accent-dim); color: var(--text); }
+  .comp td.no { color: var(--text-dim); font-weight: 400; }
+  .comp tr.dif th { color: var(--text); font-weight: 600; }
+  .comp tr.dif td:last-child { font-weight: 600; }
+  .comp__rec { display: block; width: max-content; margin-bottom: 6px; padding: 2px 8px; border-radius: 4px; background: var(--accent); color: #fff; font: 600 12px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .tag .comp__rec { display: inline-block; margin: 0 8px 0 0; }
+  .pasos .solo b::after, .items .solo b::after { content: none; }
+  .pasos .solo small { color: var(--accent); }
+
+  /* 7 · inversión: dos planes, el recomendado más grande y sobre un tinte */
+  .dos { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(16px, 3vw, 48px); align-items: end; }
+  .plan { display: grid; gap: clamp(6px, 1.2vh, 12px); align-content: start; padding: clamp(10px, 1.8vh, 18px) 0 0; border-top: 2px solid var(--border-bright); min-width: 0; }
+  .plan--rec { padding: clamp(10px, 1.8vh, 18px) clamp(14px, 2vw, 28px) clamp(12px, 2vh, 20px); border-top: 3px solid var(--accent); background: var(--accent-dim); }
+  .price--s { font-size: clamp(64px, 8vw, 112px); color: var(--text); }
+  .plan .price { font-size: clamp(88px, 11vw, 160px); }
+  .plan .price--s { font-size: clamp(64px, 8vw, 112px); }
+  .plan .price small { vertical-align: 3.2em; }
+  .plan__mes { font-size: clamp(16px, 1.4vw, 20px); color: var(--text-dim); }
+  .plan__mes b { font: 400 clamp(26px, 2.6vw, 36px)/1 var(--font-display); color: var(--text); margin-right: 4px; }
+  .cuotas { list-style: none; display: grid; }
+  .cuotas li { display: grid; grid-template-columns: 2.6em 1fr; gap: 8px; align-items: baseline; padding: clamp(5px, 1vh, 9px) 0; border-top: 1px solid var(--border-bright); font-size: clamp(15px, 1.25vw, 18px); }
+  .cuotas b { font: 400 clamp(24px, 2.4vw, 32px)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .libro { list-style: none; display: grid; }
+  .libro li { display: grid; gap: 2px; padding: clamp(8px, 1.4vh, 14px) 0; border-top: 1px solid var(--border); }
+  .libro span { font: 500 clamp(12px, 1.1vw, 13px) var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+  .libro b { font-weight: 600; font-size: clamp(17px, 1.45vw, 20px); }
+  .libro i { font: 400 clamp(28px, 3vw, 42px)/1.05 var(--font-display); font-style: normal; color: var(--accent); }
+  .items--sum { columns: 1; }
+
   @media (max-height: 700px) {
     .slide { gap: 12px; }
     .slide__hero { font-size: clamp(48px, 7vw, 88px); }
@@ -184,6 +224,7 @@
   @media (max-height: 500px) { .deck-dots { display: none; } }
   @media (max-width: 900px) {
     .items { columns: 1; }
+    .dos { grid-template-columns: 1fr; align-items: stretch; }
     .inv { grid-template-columns: 1fr; }
   }
   /* teléfono: lámina a lámina; la que no entra crece y se desplaza por dentro */
@@ -198,6 +239,12 @@
     .pasos li { padding-block: 5px; }
     .items > li { padding-block: 7px; }
     .price { font-size: 96px; }
+    .plan .price, .plan .price--s { font-size: 80px; }
+    .comp { font-size: 15px; }
+    .comp th, .comp td { padding: 7px 8px; }
+    .comp thead th { font-size: 22px; width: 24%; }
+    .comp thead .comp__ft { width: 52%; }
+    .comp__rec { font-size: 11px; padding: 2px 5px; letter-spacing: .02em; }
     .preguntas { font-size: 28px; }
     .slide--demo { padding: 20px 8px; }
     .demo-note, .demo-foot { padding: 0 12px; }
@@ -235,7 +282,7 @@
   .pd-gr { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
   .pd-lg { width: 30px; height: 30px; border-radius: 50%; background: var(--mk); color: #fff; font-weight: 600; font-size: 11.5px; display: grid; place-items: center; flex: none; }
 
-  /* panel de Fiori */
+  /* panel de Mirafiori */
   .pd-pn { background: #fff; border: 1px solid var(--ln); border-radius: 16px; overflow: hidden; max-width: 460px; margin: 0 auto; }
   .pd-pnh { background: #111111; color: #f2f2ef; display: flex; gap: 9px; align-items: center; padding: 10px 12px; font-weight: 600; }
   .pd-pnh small { display: block; font-size: 11.5px; font-weight: 400; color: #b9b7b1; }
@@ -314,6 +361,33 @@
     .js .pd-sc { flex: 1; min-height: 0; height: auto; }
     .js .pd-pn { max-height: 100%; overflow: auto; }
   }
+
+  /* PDF: una lámina por página, sin la cromática de navegación ni el movimiento */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { height: auto; overflow: visible; }
+    .deck { height: auto; overflow: visible; scroll-snap-type: none; }
+    .slide { height: 720px; break-after: page; break-inside: avoid; opacity: 1 !important; transform: none !important; transition: none !important; }
+    .slide .reveal { opacity: 1 !important; transform: none !important; }
+    .deck-progress, .deck-dots, .deck-counter, .deck-hints, .deck-overlay, .pd-rs, .nojs { display: none !important; }
+    .slide[data-slide-check] { outline: 0; }
+    .slide[data-slide-check]::after { display: none; }
+    .slide--demo .pd-tm { display: none; }
+    .pd-tabs { display: none !important; }
+    .pd-pane.off { display: block !important; }
+    .pd-ro { display: block !important; }
+    .pd-gr { display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+    .pd-sc { height: 450px; }
+    .dos { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: end; }
+    .inv { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .items { columns: 2; }
+    .items--sum { columns: 1; }
+    .plan .price, .plan .price--s { font-size: 96px; }
+    .pd .pd-hl { display: none; }
+    .pd-pa li span { display: inline; }
+    .pd-pa li { padding: 3px 9px; line-height: inherit; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
 </style>
 </head>
 <body>
@@ -322,23 +396,23 @@
   <section class="slide slide--title">
     <p class="slide__label reveal">Propuesta de Postropicalia · Diciembre de 2026</p>
     <h1 class="slide__hero reveal">Cartera en cuotas en un solo lugar</h1>
-    <p class="slide__body reveal">Fiori ya financia en cuotas las ventas del concesionario. Hoy la respuesta a estas tres preguntas <b>no está en un solo lugar</b>:</p>
+    <p class="slide__body reveal">Mirafiori ya financia en cuotas las ventas del concesionario. Hoy la respuesta a estas tres preguntas <b>no está en un solo lugar</b>:</p>
     <ul class="preguntas reveal">
       <li>¿Quién está al día?</li>
       <li>¿Qué vence esta semana?</li>
       <li>¿De qué cuota es este pago?</li>
     </ul>
-    <p class="slide__meta reveal"><span>Fiat Fiori</span><span>Financiadora del concesionario</span></p>
+    <p class="slide__meta reveal"><span>Fiat Mirafiori</span><span>Financiadora del concesionario</span><span>Dos planes: Esencial y Automatizado</span></p>
   </section>
 
   <section class="slide slide--demo" id="s-demo">
-    <h2 class="slide__heading sr-only">La demo: el panel de Fiori y el WhatsApp del comprador</h2>
-    <p class="demo-note"><span class="slide__label">La demo</span> Una cuota en tres pasos: la cartera en un lugar, sale el aviso y el pago se cruza solo. Se reproduce sola. Es un prototipo de DalePagos con datos ficticios: no es el sistema instalado y no se conecta a nada.</p>
+    <h2 class="slide__heading sr-only">La demo: el panel de Mirafiori y el WhatsApp del comprador</h2>
+    <p class="demo-note"><span class="slide__label">Demo del plan Automatizado</span> Una cuota en tres pasos: la cartera en un lugar, sale el aviso y el pago se cruza solo. Se reproduce sola. Es un prototipo de DalePagos con datos ficticios: no es el sistema instalado y no se conecta a nada.</p>
     <p class="nojs">Su visor muestra una vista fija: el final de la cuota. Para verla en movimiento, abra este enlace en un navegador como Chrome o Safari.</p>
     <div class="demo-shell">
-    <div class="pd" aria-label="Demo del panel de Fiat Fiori y el WhatsApp del comprador">
+    <div class="pd" aria-label="Demo del panel de Fiat Mirafiori y el WhatsApp del comprador">
       <div class="pd-hd">
-        <span class="pd-br"><span class="pd-lg">FF</span><span>Fiat Fiori<small>Cartera en cuotas</small></span></span>
+        <span class="pd-br"><span class="pd-lg">FM</span><span>Fiat Mirafiori<small>Cartera en cuotas</small></span></span>
         <span class="pd-tag">Prototipo · datos ficticios</span>
       </div>
       <div class="pd-bar">
@@ -346,27 +420,56 @@
         <button type="button" class="pd-rs" aria-pressed="false" hidden>Pausar</button>
       </div>
       <div class="pd-hi"><p data-v="hint"><!--hint--><b class="pd-hl">El pago se cruza solo. </b>En el panel, José queda al día y el pago que no cuadra queda aparte para revisar.<!--/hint--></p><i class="pd-tm"></i></div>
-      <div class="pd-tabs" aria-hidden="true"><span data-t="panel" class="on">Panel<small>Fiori</small></span><span data-t="tel">WhatsApp<small>comprador</small></span></div>
+      <div class="pd-tabs" aria-hidden="true"><span data-t="panel" class="on">Panel<small>Mirafiori</small></span><span data-t="tel">WhatsApp<small>comprador</small></span></div>
       <!-- Vista fija para visores sin JavaScript: el último momento, copiado de lo que dibuja el script.
            El script la reemplaza al cargar; si cambia lo que dibuja, hay que volver a copiarla aquí. -->
       <div class="pd-gr">
-        <div class="pd-pane" data-p="panel"><p class="pd-ro">Panel · Fiori</p><div data-v="panel"><!--panel--><div class="pd-pn"><div class="pd-pnh"><span class="pd-lg">FF</span><div>Fiat Fiori<small>Panel · semana del 11 al 15 de enero</small></div></div><div class="pd-kp"><div class="pd-k"><small>Cartera vigente</small><b><span class="cf">US$ 186.100</span></b><span>38 contratos</span></div><div class="pd-k"><small>Vence esta semana</small><b><span class="cf">5 cuotas</span></b><span><span class="cf">US$ 1.640</span></span></div><div class="pd-k"><small>En atraso</small><b><span class="cf">3 contratos</span></b><span><span class="cf">US$ 1.150</span></span></div><div class="pd-k nw"><small>Pagos por revisar</small><b><span class="cf">1 pago</span></b><span><span class="cf">US$ 280,00</span></span></div></div><p class="pd-h5">Cuotas de esta semana</p><ul class="pd-ls"><li class="on"><span><small class="cf">N.º 0417</small> José Rivas</span><span class="pd-pi ok">Al día · 7 de 24</span></li><li><span><small class="cf">N.º 0421</small> Carmen Ortega</span><span class="pd-pi wa">Vence hoy</span></li><li><span><small class="cf">N.º 0398</small> María Salazar</span><span class="pd-pi ok">Al día · 11 de 36</span></li><li><span><small class="cf">N.º 0352</small> Luis Paredes</span><span class="pd-pi ba">12 días de atraso</span></li></ul><p class="pd-pg ok">Pago cruzado: <span class="cf">US$ 300,00</span> · ref. 008841 → N.º 0417, cuota 7.</p><p class="pd-pg rv">Por revisar: <span class="cf">US$ 280,00</span> · ref. 007302 no cuadra con ninguna cuota.</p></div><!--/panel--></div></div>
-        <div class="pd-pane" data-p="tel"><p class="pd-ro">WhatsApp · comprador</p><div data-v="tel"><!--tel--><div class="pd-tl"><div class="pd-sc"><div class="pd-sb"><span class="cf">10:42</span><i></i><span>●●●</span></div><div class="pd-phd"><span class="pd-lg">FF</span><div>Fiat Fiori ✓<small>Cuenta de empresa</small></div></div><div class="pd-cht"><p class="pd-dy">mié 13 ene</p><div class="pd-m">Hola, José. Te escribe Fiat Fiori.
+        <div class="pd-pane" data-p="panel"><p class="pd-ro">Panel · Mirafiori</p><div data-v="panel"><!--panel--><div class="pd-pn" tabindex="0"><div class="pd-pnh"><span class="pd-lg">FM</span><div>Fiat Mirafiori<small>Panel · semana del 11 al 15 de enero</small></div></div><div class="pd-kp"><div class="pd-k"><small>Cartera vigente</small><b><span class="cf">US$ 186.100</span></b><span>38 contratos</span></div><div class="pd-k"><small>Vence esta semana</small><b><span class="cf">5 cuotas</span></b><span><span class="cf">US$ 1.640</span></span></div><div class="pd-k"><small>En atraso</small><b><span class="cf">3 contratos</span></b><span><span class="cf">US$ 1.150</span></span></div><div class="pd-k nw"><small>Pagos por revisar</small><b><span class="cf">1 pago</span></b><span><span class="cf">US$ 280,00</span></span></div></div><p class="pd-h5">Cuotas de esta semana</p><ul class="pd-ls"><li class="on"><span><small class="cf">N.º 0417</small> José Rivas</span><span class="pd-pi ok">Al día · 7 de 24</span></li><li><span><small class="cf">N.º 0421</small> Carmen Ortega</span><span class="pd-pi wa">Vence hoy</span></li><li><span><small class="cf">N.º 0398</small> María Salazar</span><span class="pd-pi ok">Al día · 11 de 36</span></li><li><span><small class="cf">N.º 0352</small> Luis Paredes</span><span class="pd-pi ba">12 días de atraso</span></li></ul><p class="pd-pg ok">Pago cruzado: <span class="cf">US$ 300,00</span> · ref. 008841 → N.º 0417, cuota 7.</p><p class="pd-pg rv">Por revisar: <span class="cf">US$ 280,00</span> · ref. 007302 no cuadra con ninguna cuota.</p></div><!--/panel--></div></div>
+        <div class="pd-pane" data-p="tel"><p class="pd-ro">WhatsApp · comprador</p><div data-v="tel"><!--tel--><div class="pd-tl"><div class="pd-sc"><div class="pd-sb"><span class="cf">10:42</span><i></i><span>●●●</span></div><div class="pd-phd"><span class="pd-lg">FM</span><div>Fiat Mirafiori ✓<small>Cuenta de empresa</small></div></div><div class="pd-cht"><p class="pd-dy">mié 13 ene</p><div class="pd-m">Hola, José. Te escribe Fiat Mirafiori.
 
 Tu cuota 7 de 24 de US$ 300,00 vence el viernes 15 de enero.
 Contrato N.º 0417 · Fiat Argo.
-Cuando pagues, el recibo te llega aquí.<time>9:00</time></div><p class="pd-dy">jue 14 ene</p><p class="pd-sy">José paga desde su banco · ref. 008841</p><div class="pd-m">Recibo de Fiat Fiori
+Cuando pagues, el recibo te llega aquí.<time>9:00</time></div><p class="pd-dy">jue 14 ene</p><p class="pd-sy">José paga desde su banco · ref. 008841</p><div class="pd-m">Recibo de Fiat Mirafiori
 Recibimos US$ 300,00. Referencia 008841.
 Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></div><div class="pd-wi"><span>Mensaje</span><i></i></div></div></div><!--/tel--></div></div>
       </div>
     </div>
     </div>
-    <p class="demo-foot">Además: <b>capacitación con guías</b> para su equipo, <b>un mes de acompañamiento</b> y <b>un plan de mantenimiento</b> por escrito.</p>
+    <p class="demo-foot">Los avisos, los recibos y el cruce del pago son del plan <b>Automatizado</b>. El plan <b>Esencial</b> incluye la cartera, las cuotas, la morosidad y el panel, con el registro de pagos a mano.</p>
+  </section>
+
+  <section class="slide">
+    <p class="slide__label reveal">Los dos planes</p>
+    <h2 class="slide__heading slide__heading--wide reveal">Esencial resuelve la cartera completa; Automatizado suma tres automatizaciones</h2>
+    <div class="reveal">
+      <table class="comp">
+        <caption class="sr-only">Qué incluye cada plan</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="comp__ft"><span class="tag">Funcionalidad</span></th>
+            <th scope="col" class="comp__es">Esencial<small>Completo y funcional</small></th>
+            <th scope="col" class="comp__au"><span class="comp__rec">Recomendado</span>Automatizado<small>Todo Esencial, más tres</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Gestión de cartera y contratos</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Cuotas, vencimientos y abonos</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Registro manual de pagos</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Control de morosidad</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Dashboard financiero</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Migración inicial de datos estructurados</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Capacitación</th><td>Sí</td><td>Sí</td></tr>
+          <tr class="dif"><th scope="row">Notificaciones transaccionales por WhatsApp</th><td class="no">No</td><td>Sí</td></tr>
+          <tr class="dif"><th scope="row">Envío automático de recibos</th><td class="no">No</td><td>Sí</td></tr>
+          <tr class="dif"><th scope="row">Conciliación bancaria automática</th><td class="no">No</td><td>Sí</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="slide">
     <p class="slide__label reveal">Lo que proponemos · 2 fases</p>
-    <h2 class="slide__heading slide__heading--wide reveal">Ordenar la cartera, avisar cada cuota y cruzar cada pago</h2>
+    <h2 class="slide__heading slide__heading--wide reveal">Ordenar la cartera y, con Automatizado, avisar cada cuota y cruzar cada pago</h2>
     <figure class="reveal">
       <ol class="fases">
         <li class="fase">
@@ -375,22 +478,22 @@ Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></di
           <ol class="pasos">
             <li><b>Diagnóstico</b><small>1 semana desde la firma</small></li>
             <li><b>Configuración y carga de la cartera</b><small>2 a 3 semanas tras recibir los datos</small></li>
-            <li><b>Cobro por WhatsApp</b><small>primeros avisos al aprobar los saldos, con la línea aprobada por Meta</small></li>
+            <li class="solo"><b>Avisos, recibos y conciliación</b><small>solo Automatizado · primeros avisos al aprobar los saldos, con la línea aprobada por Meta</small></li>
           </ol>
-          <p class="fase__cierre"><b>Cierre</b>Fiori aprueba los saldos cargados y sale el primer aviso por su línea de WhatsApp.</p>
+          <p class="fase__cierre"><b>Cierre</b>Mirafiori aprueba los saldos cargados. Con Automatizado, sale además el primer aviso por su línea de WhatsApp.</p>
         </li>
         <li class="fase">
           <span class="tag">Fase 2 · Acompañamiento y traspaso</span>
           <h3>En un mes, su equipo queda a cargo</h3>
           <ol class="pasos">
-            <li><b>Acompañamiento y capacitación</b><small>1 mes desde los primeros avisos</small></li>
-            <li><b>Plan de mantenimiento</b><small>por escrito, definido con Fiori</small></li>
-            <li><b>Traspaso al equipo de Fiori</b><small>al cierre del acompañamiento</small></li>
+            <li><b>Acompañamiento y capacitación</b><small>1 mes desde los primeros avisos (con Esencial, desde la entrega)</small></li>
+            <li><b>Plan de mantenimiento</b><small>por escrito, según el plan contratado</small></li>
+            <li><b>Traspaso al equipo de Mirafiori</b><small>al cierre del acompañamiento</small></li>
           </ol>
-          <p class="fase__cierre"><b>Cierre</b>El equipo de Fiori lleva el sistema por su cuenta y tiene el plan de mantenimiento definido.</p>
+          <p class="fase__cierre"><b>Cierre</b>El equipo de Mirafiori lleva el sistema por su cuenta y tiene el plan de mantenimiento definido.</p>
         </li>
       </ol>
-      <figcaption><b>De la firma al traspaso, unos dos meses.</b> Depende de los datos de la cartera, del alta de la línea en Meta y de que Fiori apruebe saldos y textos.</figcaption>
+      <figcaption><b>Automatizado, de la firma al traspaso: unos dos meses.</b> Esencial no espera el alta de la línea en Meta ni el banco, así que llega antes. Ambos dependen de los datos de la cartera y de que Mirafiori apruebe los saldos.</figcaption>
     </figure>
   </section>
 
@@ -398,48 +501,95 @@ Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></di
     <p class="slide__label reveal">Qué no ofrecemos</p>
     <h2 class="slide__heading slide__heading--wide reveal">No prestamos ni tocamos el dinero</h2>
     <ul class="items items--no reveal">
-      <li><span><b>No prestamos.</b> Fiori financia con su capital y cada cuota va del comprador a la cuenta de Fiori.</span></li>
+      <li><span><b>No prestamos.</b> Mirafiori financia con su capital y cada cuota va del comprador a la cuenta de Mirafiori.</span></li>
       <li><span><b>Sin débito automático.</b> El comprador aprueba cada pago.</span></li>
       <li><span><b>Sin cobranza de deudas.</b> Los mensajes son avisos y recibos de cuotas de una compra. La política de WhatsApp restringe ese lenguaje y puede cerrar la línea que lo use.</span></li>
-      <li><span><b>Sin garantía de pago.</b> El sistema avisa, recuerda y concilia; el atraso depende de cada comprador. Si no baja, el reporte propone ajustes.</span></li>
+      <li><span><b>Sin garantía de pago.</b> El atraso depende de cada comprador. Con Automatizado, el sistema avisa, recuerda y concilia; con Esencial, el equipo registra los pagos y ve la morosidad en el panel.</span></li>
     </ul>
-    <p class="nota reveal"><b>Alcance:</b> una cartera, una línea de WhatsApp y el banco donde Fiori recibe las cuotas. Conectar otros sistemas o agregar funciones se cotiza aparte, antes de hacerlo.</p>
+    <p class="nota reveal"><b>Alcance:</b> una cartera. Automatizado agrega un banco receptor y una línea de WhatsApp. Migraciones complejas e integraciones adicionales se cotizan por separado, antes de hacerlas.</p>
   </section>
 
   <section class="slide">
-    <p class="slide__label reveal">Qué necesitamos de Fiori</p>
+    <p class="slide__label reveal">Qué necesitamos de Mirafiori</p>
     <h2 class="slide__heading slide__heading--wide reveal">La carga empieza con los datos de su cartera</h2>
     <ul class="items reveal">
       <li><b>Una reunión</b> para revisar cómo vende hoy en cuotas.</li>
-      <li><b>Su cartera actual</b>, en el formato en que la lleve.</li>
-      <li><b>El banco</b> donde recibe las cuotas y acceso a sus avisos de pago.</li>
-      <li><b>Una línea nueva de WhatsApp</b> a nombre de Fiori, en su cuenta de Meta.</li>
-      <li><b>Dónde instalar el sistema</b>: un servidor de Fiori o un hospedaje a su nombre.</li>
-      <li><b>Una persona que apruebe por escrito</b> los saldos y los textos de los mensajes.</li>
+      <li><b>Su cartera actual</b> en datos estructurados, como una hoja de cálculo.</li>
+      <li><b>Dónde instalar el sistema</b>: un servidor de Mirafiori o un hospedaje a su nombre.</li>
+      <li><b>Una persona que apruebe por escrito</b> los saldos cargados.</li>
       <li><b>Quienes van a llevar el sistema</b>, disponibles para la capacitación y el traspaso.</li>
+      <li class="solo"><b>Solo Automatizado: el banco</b> donde recibe las cuotas y acceso a sus avisos de pago.</li>
+      <li class="solo"><b>Solo Automatizado: una línea nueva de WhatsApp</b> a nombre de Mirafiori, en su cuenta de Meta, y quien apruebe los textos de los mensajes.</li>
     </ul>
-    <p class="nota reveal"><b>Costos de terceros:</b> Fiori los paga a cada proveedor. Son los mensajes de WhatsApp, el servidor o el hospedaje y la comisión de su banco.</p>
+    <p class="nota reveal"><b>Costos de terceros:</b> Mirafiori los paga a cada proveedor: el servidor o el hospedaje y, con Automatizado, los mensajes de WhatsApp y la comisión de su banco.</p>
   </section>
 
   <section class="slide">
-    <div class="inv">
-      <div>
-        <p class="slide__label reveal">Inversión</p>
-        <p class="price reveal" aria-label="USD 3.000"><small>USD</small>3.000</p>
-        <h2 class="slide__heading reveal">Precio fijo, sin comisión sobre lo cobrado</h2>
-        <p class="slide__body reveal">Por la implementación, con un mes de acompañamiento incluido.</p>
-        <p class="vigencia reveal">Esta propuesta vale hasta el 31 de enero de 2027.</p>
-      </div>
-      <div>
-        <span class="tag reveal">Tres pagos, según el avance</span>
-        <ol class="pays reveal">
-          <li><b><small>USD</small>1.000</b><strong>Al firmar</strong><span>Empieza la fase 1.</span></li>
-          <li><b><small>USD</small>1.000</b><strong>A la entrega de la implementación</strong><span>Cuando Fiori aprueba los saldos y sale el primer aviso.</span></li>
-          <li><b><small>USD</small>1.000</b><strong>Al traspaso a su equipo</strong><span>Con el plan de mantenimiento definido.</span></li>
+    <p class="slide__label reveal">Inversión</p>
+    <h2 class="slide__heading slide__heading--wide reveal">Precio fijo, sin comisión sobre lo cobrado</h2>
+    <div class="dos">
+      <section class="plan reveal" aria-labelledby="pl-es">
+        <span class="tag" id="pl-es">Esencial</span>
+        <p class="price price--s" aria-label="USD 3.000"><small>USD</small>3.000</p>
+        <p class="plan__mes"><b>USD 150</b> al mes de mantenimiento</p>
+        <ol class="cuotas" aria-label="Pagos del plan Esencial">
+          <li><b>50%</b><span>Al inicio</span></li>
+          <li><b>30%</b><span>Contra entrega</span></li>
+          <li><b>20%</b><span>Al traspaso</span></li>
         </ol>
-        <p class="nota reveal"><b>Mensualidad:</b> el mantenimiento después del traspaso. Se acuerda después de la entrega, a partir del plan de mantenimiento.</p>
+      </section>
+      <section class="plan plan--rec reveal" aria-labelledby="pl-au">
+        <span class="tag" id="pl-au"><b class="comp__rec">Recomendado</b> Automatizado</span>
+        <p class="price" aria-label="USD 5.000"><small>USD</small>5.000</p>
+        <p class="plan__mes"><b>USD 250</b> al mes de mantenimiento</p>
+        <ol class="cuotas" aria-label="Pagos del plan Automatizado">
+          <li><b>50%</b><span>Al inicio</span></li>
+          <li><b>30%</b><span>Contra entrega</span></li>
+          <li><b>20%</b><span>Al traspaso</span></li>
+        </ol>
+      </section>
+    </div>
+    <p class="vigencia reveal">Implementación y mantenimiento mensual, en cada plan. Primer mes de acompañamiento incluido.</p>
+  </section>
+
+  <section class="slide">
+    <p class="slide__label reveal">Qué suma Automatizado</p>
+    <h2 class="slide__heading slide__heading--wide reveal">La diferencia: USD 2.000 de implementación y USD 100 al mes</h2>
+    <div class="split split--even">
+      <div class="reveal">
+        <p class="slide__body">Tomemos <b>100 vehículos financiados</b> como referencia para dimensionar la diferencia.</p>
+        <ul class="libro">
+          <li><span>Implementación</span><b>USD 20 más por vehículo</b><i>× 100 = USD 2.000</i></li>
+          <li><span>Mantenimiento mensual</span><b>USD 1 más por vehículo al mes</b><i>× 100 = USD 100 al mes</i></li>
+        </ul>
+        <p class="nota">Los precios son fijos por plan. Los 100 vehículos son solo una referencia: no es una proyección de cartera, ahorro ni retorno.</p>
+      </div>
+      <div class="reveal">
+        <p class="slide__body">Por esa diferencia, Automatizado suma:</p>
+        <ul class="items items--sum">
+          <li><b>Avisos transaccionales por WhatsApp</b> de cada cuota.</li>
+          <li><b>Envío automático de recibos</b> al comprador.</li>
+          <li><b>Conciliación bancaria automática</b> de cada pago.</li>
+        </ul>
+        <p class="nota"><b>Puede empezar con Esencial.</b> Actualización de Esencial a Automatizado pagando la diferencia de implementación, que son USD 2.000 en esta referencia.</p>
       </div>
     </div>
+  </section>
+
+  <section class="slide">
+    <p class="slide__label reveal">Condiciones</p>
+    <h2 class="slide__heading slide__heading--wide reveal">Lo que vale para los dos planes, y lo que no</h2>
+    <ul class="items reveal">
+      <li>50% al inicio, 30% contra entrega y 20% al traspaso.</li>
+      <li>Primer mes de acompañamiento incluido. Mantenimiento posterior según el plan contratado.</li>
+      <li>Actualización de Esencial a Automatizado pagando la diferencia de implementación.</li>
+      <li>Automatizado incluye un banco receptor y una línea de WhatsApp, sujetos a disponibilidad técnica y aprobación.</li>
+      <li>Costos de terceros a cargo del cliente.</li>
+      <li>Migraciones complejas e integraciones adicionales se cotizan por separado.</li>
+      <li>Mantener la propiedad intelectual del núcleo reutilizable de DalePagos en Postropicalia.</li>
+    </ul>
+    <p class="nota reveal"><b>Siguiente paso:</b> elegir plan. Con la firma empieza el diagnóstico.</p>
+    <p class="vigencia reveal">Esta propuesta vale hasta el 31 de enero de 2027.</p>
   </section>
 
 </div>
@@ -588,7 +738,7 @@ Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></di
   };
   SlideEngine.prototype.fadeHints = function() { clearTimeout(this.hintTimer); this.hints.classList.add('faded'); };
 
-  // ===== DEMO: una cuota de la cartera de Fiori en cuatro momentos (motor de la demo de Palacio del Blumer) =====
+  // ===== DEMO: una cuota de la cartera de Mirafiori en cuatro momentos (motor de la demo de Palacio del Blumer) =====
   (function() {
   var R = document.querySelector('.pd'); if (!R) return;
   function cf(s) { return '<span class="cf">' + s + '</span>'; }
@@ -597,7 +747,7 @@ Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></di
   /* Datos ficticios: los totales de la cartera son redondos y se escriben sin decimales; las cuotas, con céntimos. */
   function panel() {
     var fin = S.p >= 2, h = '';
-    h += '<div class="pd-pn"><div class="pd-pnh"><span class="pd-lg">FF</span><div>Fiat Fiori<small>Panel · semana del 11 al 15 de enero</small></div></div><div class="pd-kp">';
+    h += '<div class="pd-pn" tabindex="0"><div class="pd-pnh"><span class="pd-lg">FM</span><div>Fiat Mirafiori<small>Panel · semana del 11 al 15 de enero</small></div></div><div class="pd-kp">';
     h += '<div class="pd-k"><small>Cartera vigente</small><b>' + cf(fin ? 'US$ 186.100' : 'US$ 186.400') + '</b><span>38 contratos</span></div>';
     h += '<div class="pd-k"><small>Vence esta semana</small><b>' + cf(fin ? '5 cuotas' : '6 cuotas') + '</b><span>' + cf(fin ? 'US$ 1.640' : 'US$ 1.940') + '</span></div>';
     h += '<div class="pd-k"><small>En atraso</small><b>' + cf('3 contratos') + '</b><span>' + cf('US$ 1.150') + '</span></div>';
@@ -620,14 +770,14 @@ Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></di
     var L = [];
     if (S.p >= 1) {
       L.push({ dd: 'mié 13 ene' });
-      L.push({ t: 'Hola, José. Te escribe Fiat Fiori.\n\nTu cuota 7 de 24 de US$ 300,00 vence el viernes 15 de enero.\nContrato N.º 0417 · Fiat Argo.\nCuando pagues, el recibo te llega aquí.', h: '9:00' });
+      L.push({ t: 'Hola, José. Te escribe Fiat Mirafiori.\n\nTu cuota 7 de 24 de US$ 300,00 vence el viernes 15 de enero.\nContrato N.º 0417 · Fiat Argo.\nCuando pagues, el recibo te llega aquí.', h: '9:00' });
     }
     if (S.p >= 2) {
       L.push({ dd: 'jue 14 ene' });
       L.push({ y: 'José paga desde su banco · ref. 008841' });
-      L.push({ t: 'Recibo de Fiat Fiori\nRecibimos US$ 300,00. Referencia 008841.\nCuota 7 de 24 pagada. La próxima, el 15 de febrero.', h: '10:42' });
+      L.push({ t: 'Recibo de Fiat Mirafiori\nRecibimos US$ 300,00. Referencia 008841.\nCuota 7 de 24 pagada. La próxima, el 15 de febrero.', h: '10:42' });
     }
-    var h = '<div class="pd-tl"><div class="pd-sc"><div class="pd-sb"><span class="cf">' + (S.p >= 2 ? '10:42' : '9:00') + '</span><i></i><span>●●●</span></div><div class="pd-phd"><span class="pd-lg">FF</span><div>Fiat Fiori ✓<small>Cuenta de empresa</small></div></div><div class="pd-cht">';
+    var h = '<div class="pd-tl"><div class="pd-sc"><div class="pd-sb"><span class="cf">' + (S.p >= 2 ? '10:42' : '9:00') + '</span><i></i><span>●●●</span></div><div class="pd-phd"><span class="pd-lg">FM</span><div>Fiat Mirafiori ✓<small>Cuenta de empresa</small></div></div><div class="pd-cht">';
     if (!L.length) h += '<p class="pd-em">Aquí llega el aviso dos días antes de cada cuota.</p>';
     L.forEach(function(m) {
       if (m.y) { h += '<p class="pd-sy">' + m.y + '</p>'; return; } if (m.dd) { h += '<p class="pd-dy">' + m.dd + '</p>'; return; }
@@ -639,8 +789,8 @@ Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></di
      y cuánto dura en pantalla (ms), pensado para leer la frase y lo que cambió. En total, 23 s. */
   var PASOS = ['La cartera en un lugar', 'Sale el aviso', 'El pago se cruza solo'];
   var T = [
-    { p: 0, v: 'panel', s: 0, ms: 6000, t: 'Fiori ve su cartera en un solo lugar: quién está al día, qué vence esta semana y quién va atrasado.' },
-    { p: 1, v: 'tel', s: 1, ms: 6000, t: 'Dos días antes, a José le llega el aviso de su cuota 7 por el WhatsApp de Fiori.' },
+    { p: 0, v: 'panel', s: 0, ms: 6000, t: 'Mirafiori ve su cartera en un solo lugar: quién está al día, qué vence esta semana y quién va atrasado.' },
+    { p: 1, v: 'tel', s: 1, ms: 6000, t: 'Dos días antes, a José le llega el aviso de su cuota 7 por el WhatsApp de Mirafiori.' },
     { p: 2, v: 'tel', s: 2, ms: 5000, t: 'José paga desde su banco. El pago se anota en su cuota y el recibo le llega solo.' },
     { p: 2, v: 'panel', s: 2, ms: 6000, t: 'En el panel, José queda al día y el pago que no cuadra queda aparte para revisar.' }
   ];
@@ -684,6 +834,9 @@ Cuota 7 de 24 pagada. La próxima, el 15 de febrero.<time>10:42</time></div></di
     TM = setTimeout(function() { pon((B + 1) % T.length); corre(); }, ms);
   }
   PP.hidden = false;
+  // PDF: la hoja no se mueve, así que se imprime el último momento, con el panel y el WhatsApp a la vez.
+  addEventListener('beforeprint', function() { clearTimeout(TM); pon(T.length - 1); });
+  addEventListener('afterprint', function() { corre(); });
   if (PAUSA) PP.textContent = 'Reproducir';
   PP.addEventListener('click', function() {
     if (PP.textContent === 'Reproducir') pon(0);
