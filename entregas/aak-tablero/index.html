@@ -285,7 +285,7 @@
       <tr><td class="num"><span class="nw">E-21</span> media</td><td data-r="Qué pasaba">Al cerrar sesión quedaba una copia de los datos en el navegador.</td><td data-r="Por qué">El Sistema la guardaba para trabajar sin red y no la borraba al salir.</td><td data-r="Qué se hizo">Salir, por el botón o por inactividad, borra los datos de clientes.</td><td data-r="Ahora">Lo que no había subido sube al volver a entrar.</td></tr>
       <tr><td class="num"><span class="nw">E-19</span> media</td><td data-r="Qué pasaba">Otra página podía mostrar el Sistema dentro de sí para engañar a quien lo usa.</td><td data-r="Por qué">El sitio salía sin las protecciones estándar del navegador.</td><td data-r="Qué se hizo">Se pusieron esas protecciones y una lista estrecha de lo que la página puede cargar.</td><td data-r="Ahora">El navegador se niega a mostrar el Sistema dentro de otra página.</td></tr>
       <tr><td class="num"><span class="nw">E-22</span> media</td><td data-r="Qué pasaba">La librería de inicio de sesión venía de un servidor externo.</td><td data-r="Por qué">Nada comprobaba que no la hubieran alterado.</td><td data-r="Qué se hizo">Se sirve desde el propio sitio, con huella fija.</td><td data-r="Ahora">Un cambio en la librería se nota al comparar la huella.</td></tr>
-      <tr><td class="num"><span class="nw">E-20</span> media <span class="estado decision">Por decisión</span></td><td data-r="Qué pasaba">La página pública traía contraseñas viejas del modo local, una de ellas en claro.</td><td data-r="Por qué">El modo local, anterior a la nube, guardaba claves dentro de la página.</td><td data-r="Qué se hizo">Se quitó el modo local y se borraron las 57 publicaciones viejas que las traían.</td><td data-r="Ahora">Se entra solo con la cuenta de la nube. Se cerró sin preguntar si alguien usa esas claves en otro servicio.</td></tr>
+      <tr><td class="num"><span class="nw">E-20</span> media <span class="estado decision">Por decisión</span></td><td data-r="Qué pasaba">El antiguo modo local manejaba las contraseñas de una forma insegura.</td><td data-r="Por qué">El modo local era anterior a la nube.</td><td data-r="Qué se hizo">Se quitó el modo local y se borraron las 57 publicaciones viejas del sitio.</td><td data-r="Ahora">Se entra solo con la cuenta de la nube. Queda un pendiente de seguridad para el equipo, descrito en «Seguridad y datos»; el detalle se entrega en privado.</td></tr>
       <tr><td class="num"><span class="nw">E-41</span> baja</td><td data-r="Qué pasaba">El botón «Rastrear contenedor» llamaba a un servicio que nunca se instaló.</td><td data-r="Por qué">Quedó de una función que no se terminó.</td><td data-r="Qué se hizo">Se quitó el botón.</td><td data-r="Ahora">No aparece.</td></tr>
     </tbody>
   </table></div>
@@ -405,8 +405,8 @@
     <li><b>Quién puede qué:</b> los permisos los aplica la base, no la pantalla. Saltarse los botones ya no da acceso al dinero ni a chats ajenos.</li>
     <li><b>Datos cuidados:</b> el paso de los abonos al formato nuevo comprobó cada saldo antes y después. La compactación de la tabla conservó las 18.741 filas.</li>
     <li><b>Copia de respaldo:</b> Supabase hace una copia diaria de la base. Vive en la misma cuenta que los datos y no incluye los adjuntos (PDF y fotos).</li>
-    <li><b>Contraseñas viejas:</b> si alguien del equipo usó en otro servicio una contraseña del antiguo modo local, debe cambiarla allí.</li>
-    <li><b>En el Portal:</b> la confirmación de correo debe seguir encendida. Es lo que impide que alguien tome el código de un cliente con solo saber su correo.</li>
+    <li><b>Contraseñas viejas:</b> queda un pendiente de seguridad para el equipo. Quien haya usado el antiguo modo local debe cambiar esa contraseña en cualquier otro servicio donde la use. El detalle se entrega en privado.</li>
+    <li><b>En el Portal:</b> un ajuste de acceso protege las cuentas de los clientes y debe quedar como está. No lo cambien sin consultarnos; el detalle se entrega en privado.</li>
   </ul>
 </section>
 
@@ -426,7 +426,7 @@
 <section id="fuera">
   <h2><span class="n">8</span>Fuera de esta entrega</h2>
   <ul>
-    <li><b>El Portal de clientes</b> es la próxima entrega: sus 7 problemas (<span class="nw">E-02</span>, <span class="nw">E-14</span>, <span class="nw">E-18</span>, <span class="nw">E-26</span>, <span class="nw">E-36</span>, <span class="nw">E-42</span> y <span class="nw">E-45</span>), su parte de <span class="nw">E-05</span> y de <span class="nw">E-19</span>, y volver a publicarlo con las protecciones del navegador. <span class="nw">E-02</span>, <span class="nw">E-14</span> y la parte del Portal de <span class="nw">E-05</span> ya están corregidos en su base y se revisan con esa entrega.</li>
+    <li><b>El Portal de clientes</b> es la próxima entrega: sus 7 problemas (<span class="nw">E-02</span>, <span class="nw">E-14</span>, <span class="nw">E-18</span>, <span class="nw">E-26</span>, <span class="nw">E-36</span>, <span class="nw">E-42</span> y <span class="nw">E-45</span>), su parte de <span class="nw">E-05</span> y de <span class="nw">E-19</span>, y volver a publicarlo con una revisión de seguridad; el detalle se entrega en privado. <span class="nw">E-02</span>, <span class="nw">E-14</span> y la parte del Portal de <span class="nw">E-05</span> ya están corregidos en su base y se revisan con esa entrega.</li>
     <li><b>Una copia de respaldo fuera de Supabase</b>, con los adjuntos incluidos.</li>
     <li><b>Los 73 puntos de la comparación con Logistaas</b> (L-01 a L-73), que la auditoría dejó como trabajo para después.</li>
   </ul>
